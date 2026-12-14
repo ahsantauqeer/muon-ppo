@@ -1,0 +1,224 @@
+{
+ "name": "phase1a_001",
+ "phase": "phase1",
+ "base_config": "configs/ppo_minatar.json",
+ "max_batch": 18,
+ "runs": [
+  {
+   "condition": "adamw",
+   "game": "Breakout-MinAtar",
+   "width": 256,
+   "lr_adam": 0.0001,
+   "lr_muon": null,
+   "seeds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "condition": "adamw",
+   "game": "Breakout-MinAtar",
+   "width": 256,
+   "lr_adam": 0.0003,
+   "lr_muon": null,
+   "seeds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "condition": "adamw",
+   "game": "Breakout-MinAtar",
+   "width": 256,
+   "lr_adam": 0.001,
+   "lr_muon": null,
+   "seeds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "condition": "adamw",
+   "game": "Breakout-MinAtar",
+   "width": 256,
+   "lr_adam": 0.003,
+   "lr_muon": null,
+   "seeds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "condition": "adamw",
+   "game": "Breakout-MinAtar",
+   "width": 256,
+   "lr_adam": 0.005,
+   "lr_muon": null,
+   "seeds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "condition": "adamw",
+   "game": "Breakout-MinAtar",
+   "width": 256,
+   "lr_adam": 0.01,
+   "lr_muon": null,
+   "seeds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "condition": "adamw",
+   "game": "SpaceInvaders-MinAtar",
+   "width": 256,
+   "lr_adam": 0.0001,
+   "lr_muon": null,
+   "seeds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "condition": "adamw",
+   "game": "SpaceInvaders-MinAtar",
+   "width": 256,
+   "lr_adam": 0.0003,
+   "lr_muon": null,
+   "seeds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "condition": "adamw",
+   "game": "SpaceInvaders-MinAtar",
+   "width": 256,
+   "lr_adam": 0.001,
+   "lr_muon": null,
+   "seeds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "condition": "adamw",
+   "game": "SpaceInvaders-MinAtar",
+   "width": 256,
+   "lr_adam": 0.003,
+   "lr_muon": null,
+   "seeds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "condition": "adamw",
+   "game": "SpaceInvaders-MinAtar",
+   "width": 256,
+   "lr_adam": 0.005,
+   "lr_muon": null,
+   "seeds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "condition": "adamw",
+   "game": "SpaceInvaders-MinAtar",
+   "width": 256,
+   "lr_adam": 0.01,
+   "lr_muon": null,
+   "seeds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "condition": "adamw",
+   "game": "Asterix-MinAtar",
+   "width": 256,
+   "lr_adam": 0.0001,
+   "lr_muon": null,
+   "seeds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "condition": "adamw",
+   "game": "Asterix-MinAtar",
+   "width": 256,
+   "lr_adam": 0.0003,
+   "lr_muon": null,
+   "seeds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "condition": "adamw",
+   "game": "Asterix-MinAtar",
+   "width": 256,
+   "lr_adam": 0.001,
+   "lr_muon": null,
+   "seeds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "condition": "adamw",
+   "game": "Asterix-MinAtar",
+   "width": 256,
+   "lr_adam": 0.003,
+   "lr_muon": null,
+   "seeds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "condition": "adamw",
+   "game": "Asterix-MinAtar",
+   "width": 256,
+   "lr_adam": 0.005,
+   "lr_muon": null,
+   "seeds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "condition": "adamw",
+   "game": "Asterix-MinAtar",
+   "width": 256,
+   "lr_adam": 0.01,
+   "lr_muon": null,
+   "seeds": [
+    0,
+    1,
+    2
+   ]
+  }
+ ]
+}

@@ -1,0 +1,531 @@
+\documentclass[10pt]{article}
+% Preprint (arXiv) version: shows the author. For TMLR submission, use \usepackage{tmlr} (anonymous).
+\usepackage[preprint]{tmlr}
+
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{xcolor}
+
+\newcommand{\cond}[1]{\texttt{#1}}
+\newcommand{\coderepo}{\url{https://github.com/ahsantauqeer/muon-ppo}}
+
+\title{Does Muon Help PPO? A Controlled Study on MinAtar}
+
+\author{\name Mohammed Ahsan Tauqeer \\
+      \addr Independent Researcher}
+
+\def\month{12}
+\def\year{2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Muon, an optimizer that orthogonalizes the update of each weight matrix, has become a strong alternative to Adam
+for pretraining large models, and it is now being tried in reinforcement learning (RL) for language models, with
+mixed results. We ask whether it helps a classic deep-RL algorithm. We compare Muon with a tuned Adam baseline for
+Proximal Policy Optimization (PPO) on three MinAtar games, with equal learning-rate tuning for every condition,
+10 held-out evaluation seeds, and rliable statistics. We test five optimizer conditions (Adam, AdamW, Muon on all
+hidden matrices, Muon on the critic only, Muon on the actor only), a width sweep over $W \in \{64, 256, 1024\}$,
+and we measure gradient signal-to-noise ratio (SNR), dormant neurons and effective rank during training. At the
+standard width ($W{=}256$), no Muon variant is reliably better or worse than tuned Adam: the probability that a
+Muon variant beats Adam lies between 0.54 and 0.61, and every 95\% confidence interval contains 0.5. Actor
+gradients are far noisier than critic gradients, with actor SNR close to the level that pure minibatch noise
+produces, yet applying Muon only to the critic is not reliably better than applying it only to the actor. At
+$W{=}1024$, both Muon variants tested beat Adam with probability 0.69 and 0.71 (intervals just above 0.5), but the
+trend across widths is not monotone. The clearest effect of Muon is on the network itself: in most networks it
+trains, it leaves far fewer dormant neurons and a much higher effective rank than Adam. Code, raw results and all
+analysis scripts are available at \coderepo.
+\end{abstract}
+
+\section{Introduction}
+
+Muon \citep{jordan2024muon} replaces the per-coordinate update of Adam \citep{kingma2015adam} with an update that
+is orthogonalized per weight matrix: the momentum of each hidden-layer matrix is mapped, with a few Newton--Schulz
+iterations, to the nearest semi-orthogonal matrix, so that every singular direction moves by the same amount. It
+has trained language models faster than AdamW at scale \citep{liu2025muon}, and it has a clean interpretation as
+steepest descent under a spectral norm \citep{bernstein2024oldoptimizer}.
+
+Whether this carries over to reinforcement learning is unclear. Recent studies of Muon in RL all concern large
+language models. \citet{fan2026pion} report that vanilla Muon collapses in RL with verifiable rewards (RLVR) and
+argue that uniform spectral whitening amplifies the noisy tail of low signal-to-noise gradients.
+\citet{ruan2026agentic} find that Muon can help agentic RL, but that the effect depends on the advantage
+estimator and the learning rate, in single-seed experiments. \citet{ruan2026longhorizon} use Muon as part of a
+recipe for long-horizon agentic RL. None of these test Muon in classic deep RL, where networks are small, data is
+generated online by the agent, and a careful comparison against a tuned baseline across many seeds is affordable.
+
+This paper is that comparison. We study PPO \citep{schulman2017ppo} on MinAtar \citep{young2019minatar} using a
+JAX implementation derived from PureJaxRL \citep{lu2022purejaxrl}, and we ask three questions:
+\begin{itemize}
+  \item \textbf{RQ1 (performance).} With equal tuning, does Muon change the final return or the sample efficiency
+  of PPO?
+  \item \textbf{RQ2 (where).} Does the effect differ when Muon trains only the critic or only the actor?
+  \item \textbf{RQ3 (size).} Does the effect grow with network width?
+\end{itemize}
+We also test a specific hypothesis suggested by the RLVR results: that Muon helps the critic, which is trained by
+regression and receives comparatively clean gradients, and helps less, or hurts, the actor, which receives noisy
+policy gradients. Because this explanation is about gradient noise, we measure gradient SNR in each network
+directly, rather than infer it.
+
+Our findings are mostly negative or mixed, and we report them as such:
+\begin{enumerate}
+  \item At $W{=}256$, no optimizer condition differs reliably from tuned Adam, in final score or in area under the
+  learning curve. Adam wins Breakout by a wide margin; the Muon variants are slightly ahead on SpaceInvaders and
+  Asterix (Section~\ref{sec:rq1}).
+  \item The premise of the noise hypothesis holds strongly: critic gradients have 7 to 115 times the SNR of actor
+  gradients, and actor SNR sits near the pure-noise level. The predicted consequence does not appear reliably:
+  Muon on the critic only is not distinguishable from Muon on the actor only (Section~\ref{sec:rq2}).
+  \item At $W{=}1024$, Muon and critic-only Muon beat Adam with probability 0.69 and 0.71. This advantage is
+  absent at $W{=}256$, and the trend across widths is not monotone (Section~\ref{sec:rq3}).
+  \item Muon sharply reduces dormant neurons and preserves effective rank in most networks it trains, without a
+  matching gain in return at the standard width (Section~\ref{sec:plasticity}).
+\end{enumerate}
+
+\section{Background}
+
+\paragraph{PPO.} PPO \citep{schulman2017ppo} alternates between collecting a batch of experience with the current
+policy and running several epochs of minibatch gradient descent on a clipped surrogate objective, plus a value
+loss and an entropy bonus. Advantages are computed with GAE \citep{schulman2016gae}. We use separate actor and
+critic networks, as PureJaxRL does, which lets each network use a different optimizer cleanly.
+
+\paragraph{Muon.} For a hidden weight matrix with gradient $G_t$, Muon keeps a momentum buffer
+$M_t = \mu M_{t-1} + (1-\mu) G_t$ with $\mu{=}0.95$, and, with Nesterov momentum, computes the update
+$O_t = \mathrm{NS}_5\big(\mu M_t + (1-\mu) G_t\big)$, where $\mathrm{NS}_5$ is five Newton--Schulz iterations with coefficients
+$(3.4445, -4.7750, 2.0315)$ that approximately map a matrix $U\Sigma V^\top$ to $UV^\top$
+\citep{jordan2024muon}. The update is scaled by $\sqrt{\max(1, d_{\text{out}}/d_{\text{in}})}$ and by the learning
+rate. Muon is defined for matrices only; biases, other vector parameters and output layers are trained with Adam.
+
+\section{Related work}
+
+\paragraph{Muon in reinforcement learning.} All prior studies we know of concern RL for language models.
+\citet{fan2026pion} identify a failure of Muon in RLVR, attribute it to a lack of noise adaptivity in uniform
+spectral whitening, and propose a high-pass variant. \citet{ruan2026agentic} report gains from Muon on hidden
+weight matrices in agentic RL on ALFWorld, with the effect depending on the advantage estimator and learning rate,
+and note that their comparisons are single-seed. \citet{ruan2026longhorizon} combine Muon with other choices in a
+recipe for long-horizon agentic RL. Our study differs in setting (classic deep RL on small Atari-like
+games), in scale (small networks where every condition can be tuned and run with many seeds) and in design
+(Muon applied separately to actor and critic, with gradient-noise measurements).
+
+\paragraph{Plasticity and representation collapse.} Deep RL networks lose capacity during training: neurons go
+dormant \citep{sokar2023dormant}, the effective rank of features drops \citep{kumar2021implicit}, and networks
+lose the ability to fit new targets \citep{lyle2022capacity, dohare2024plasticity}. SingularClip
+\citep{kastner2026singularclip} counters plasticity loss by clipping singular values, and reports that plain Muon
+reduces, but does not remove, the growth in weight anisotropy seen with Adam in continual supervised learning.
+We measure dormant neurons and effective rank under each optimizer in on-policy RL.
+
+\paragraph{Reliable evaluation.} Deep RL results vary strongly with seeds and implementation details
+\citep{henderson2018matters, andrychowicz2021matters}. We follow \citet{agarwal2021rliable}: interquartile mean
+(IQM) of normalized scores, stratified bootstrap confidence intervals, and probability of improvement.
+
+\section{Experimental setup}
+\label{sec:setup}
+
+\paragraph{Environments and agent.} We use the gymnax \citep{lange2022gymnax} versions of Breakout,
+SpaceInvaders and Asterix from MinAtar \citep{young2019minatar}, with flattened observations. The agent is
+PureJaxRL's PPO with its MinAtar hyperparameters, unchanged across all conditions (Table~\ref{tab:hparams} in
+Appendix~\ref{app:hparams}): 64 parallel environments, 128 steps per rollout, 4 epochs of 8 minibatches,
+$\gamma{=}0.99$, $\lambda{=}0.95$, clip $\epsilon{=}0.2$, entropy coefficient 0.01, value coefficient 0.5, global
+gradient-norm clipping at 0.5, and linear learning-rate decay to zero. Each run trains for 1{,}220 updates
+($\approx$10M environment steps).
+
+\paragraph{Network.} The actor and critic are separate MLPs, each with two hidden layers of width $W$ and ReLU,
+followed by a linear head (actions for the actor, a scalar for the critic). Hidden layers use orthogonal
+initialization with gain $\sqrt2$, the actor head 0.01 and the critic head 1.0. The main width is $W{=}256$
+rather than PureJaxRL's 64, to give Muon matrices of reasonable size.
+
+\paragraph{Optimizer conditions.} ``Hidden matrices'' are the two hidden-layer kernels of a tower, including the
+input layer. Heads, biases and all 1-D parameters always use Adam.
+\begin{itemize}
+  \item \cond{adam}: Adam on everything ($\epsilon{=}10^{-5}$).
+  \item \cond{adamw}: AdamW \citep{loshchilov2019adamw} on everything, weight decay $10^{-4}$.
+  \item \cond{muon}: Muon on the hidden matrices of both towers.
+  \item \cond{muon\_critic}: Muon on the critic's hidden matrices; Adam on the actor's.
+  \item \cond{muon\_actor}: Muon on the actor's hidden matrices; Adam on the critic's.
+\end{itemize}
+Muon is built from Optax \citep{deepmind2020jax} components (\texttt{scale\_by\_muon} with Nesterov momentum 0.95
+and 5 Newton--Schulz steps, then shape scaling) inside an \texttt{optax.partition} keyed on parameter names; a
+unit test asserts that no head, bias or 1-D parameter is ever assigned to Muon. Muon parameters use their own
+learning rate $\eta_{\text{Muon}}$; Adam parameters use $\eta_{\text{Adam}}$; both decay linearly. Gradient
+clipping is applied to the full gradient before either optimizer. The shape scaling equals 1 except for input
+layers wider than the observation (at $W{=}1024$: $\times1.6$ for Breakout and Asterix, $\times1.31$ for
+SpaceInvaders).
+
+\paragraph{Tuning protocol.} Every condition gets one learning rate, tuned on seeds 0--2 that are never used for
+evaluation, and chosen as the value with the highest mean normalized score across the three games (normalized by
+the best tuning configuration per game).
+\begin{itemize}
+  \item \cond{adam}, \cond{adamw}: $\eta_{\text{Adam}} \in \{10^{-4}, 3{\times}10^{-4}, 10^{-3}, 3{\times}10^{-3},
+  5{\times}10^{-3}, 10^{-2}\}$. The grid includes PureJaxRL's default for MinAtar ($5{\times}10^{-3}$) and a value
+  above it.
+  \item Muon conditions: $\eta_{\text{Muon}} \in \{10^{-3}, 3{\times}10^{-3}, 10^{-2}, 3{\times}10^{-2},
+  10^{-1}\}$, with $\eta_{\text{Adam}}$ fixed at the value tuned for \cond{adam}.
+  \item Width sweep: at $W{=}64$ and $1024$, each of \cond{adam}, \cond{muon} and \cond{muon\_critic} is re-tuned
+  over the $W{=}256$ choice and its two neighbours on the grid, on Breakout and SpaceInvaders, with Muon conditions
+  using the \cond{adam} rate re-tuned at that width.
+\end{itemize}
+The chosen rates are listed with the results (Table~\ref{tab:width}) and the full sweeps in
+Appendix~\ref{app:sweeps}.
+
+\paragraph{Evaluation.} Each final configuration is trained with 10 new seeds (100--109). A run's score is the mean
+return of episodes that finish in the last 5\% of updates (61 of 1{,}220). Scores are normalized per game as
+$(s - s_{\text{random}})/(s_{\text{best}} - s_{\text{random}})$, where $s_{\text{random}}$ is the mean return of a
+uniform-random policy over 100 episodes and $s_{\text{best}}$ is the best mean score of any evaluated configuration
+at any width, so all widths share one scale. We report the IQM and mean of normalized scores with 95\% stratified
+bootstrap confidence intervals, and the probability of improvement $P(X > Y)$ \citep{agarwal2021rliable}. We call a
+difference \emph{statistically clear} when the 95\% interval of $P(X > Y)$ excludes 0.5. Sample efficiency is
+measured as the area under the learning curve: the mean return over all of training, normalized the same way.
+
+\paragraph{Diagnostics.} About every 12 updates we record:
+\begin{itemize}
+  \item \textbf{Gradient SNR} of each tower's hidden matrices. At the parameters before the update, we compute the
+  unclipped gradient of the PPO loss on each of the $M{=}8$ minibatches $g_1,\dots,g_M$ and report
+  $\mathrm{SNR} = \lVert \bar g \rVert^2 / \tfrac1M\sum_m \lVert g_m - \bar g \rVert^2$, a minibatch version of the
+  gradient noise scale \citep{mccandlish2018largebatch}. If the minibatch gradients were pure noise around a zero
+  mean, this estimate would be $1/(M{-}1) \approx 0.143$, so we also report the bias-corrected value
+  $\mathrm{SNR} - 1/(M{-}1)$.
+  \item \textbf{Dormant-neuron fraction} \citep{sokar2023dormant}, $\tau{=}0.1$, of the last hidden layer of each
+  tower, on a fixed batch of 1{,}024 observations collected once per seed by a random policy.
+  \item \textbf{Effective rank} (srank, $\delta{=}0.01$) \citep{kumar2021implicit} of the same features.
+\end{itemize}
+
+\paragraph{Compute.} All runs vectorize seeds and learning rates with \texttt{jax.vmap} \citep{bradbury2018jax}.
+Widths 64 and 256 ran on NVIDIA T4 GPUs and width 1024 on an RTX 4090, so every within-width comparison uses one
+GPU type. The study used 639 runs and 8.5 GPU-hours (Appendix~\ref{app:compute}).
+
+\section{Results}
+
+\subsection{RQ1: Muon does not reliably beat tuned Adam at the standard width}
+\label{sec:rq1}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig1_learning_curves.pdf}
+  \caption{Learning curves at $W{=}256$: mean episodic return over 10 evaluation seeds, with 95\% bootstrap
+  confidence bands.}
+  \label{fig:curves}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \caption{Aggregate results at $W{=}256$ over 3 games $\times$ 10 seeds, with 95\% stratified bootstrap confidence
+  intervals. $P(X > \texttt{adam})$ is the probability of improvement over Adam; bold would mark an interval that
+  excludes 0.5 (none does).}
+  \label{tab:aggregate}
+  \small
+  \input{tables/aggregate.tex}
+\end{table}
+
+\begin{table}[t]
+  \centering
+  \caption{Final score per game at $W{=}256$: mean over 10 evaluation seeds with 95\% bootstrap interval.}
+  \label{tab:pergame}
+  \small
+  \input{tables/per_game.tex}
+\end{table}
+
+Table~\ref{tab:aggregate} and Figure~\ref{fig:aggregate} give the main comparison. The IQM of \cond{adam}
+(0.930) and \cond{muon\_critic} (0.935) are nearly identical, and \cond{muon} (0.875) and \cond{muon\_actor}
+(0.852) are somewhat lower, but all intervals overlap and every probability of improvement over Adam contains
+0.5: \cond{muon} 0.58 [0.48, 0.68], \cond{muon\_critic} 0.61 [0.48, 0.73], \cond{muon\_actor} 0.54
+[0.43, 0.65]. AdamW is no different from Adam (0.49 [0.34, 0.63]). Sample efficiency gives the same picture: no
+condition has a clearly larger area under the learning curve than Adam.
+
+The aggregate hides a split by game (Table~\ref{tab:pergame}, Figure~\ref{fig:curves}). On Breakout, Adam is far
+ahead: 67.5 [53.7, 79.5] against 34.2 [29.3, 40.0] for \cond{muon} and 35.4 for \cond{muon\_actor}, and its curve
+is still rising at the end of training. On SpaceInvaders, all three Muon variants end higher than Adam (182--185
+against 178.0), and on Asterix \cond{muon\_critic} is highest (26.7 against 22.2). The probability of improvement
+counts how often runs win, not by how much, which is why the Muon variants score slightly above 0.5 against Adam
+while having a lower or equal IQM.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig2_aggregate.pdf}
+  \caption{Left and centre: IQM and mean normalized score at $W{=}256$ with 95\% stratified bootstrap intervals.
+  Right: probability of improvement over Adam; the dashed line marks 0.5.}
+  \label{fig:aggregate}
+\end{figure}
+
+\paragraph{Learning-rate sensitivity.} Figure~\ref{fig:lr} shows the phase-1 sweep. Adam, AdamW and Muon reach
+similar peak tuning scores (mean normalized 0.78, 0.82 and 0.80) at the same rate, $3{\times}10^{-3}$. The
+conditions differ in how they fail. With Muon on the actor (\cond{muon}, \cond{muon\_actor}), performance
+collapses at $\eta_{\text{Muon}} \ge 3{\times}10^{-2}$; SpaceInvaders drops to near-random scores. Muon on the
+critic only is the most tolerant: \cond{muon\_critic} peaks at $10^{-2}$ with the highest tuning score of any
+condition (0.92) and still scores 0.66 at $3{\times}10^{-2}$. This higher tuning score did not carry over to the
+held-out seeds (Table~\ref{tab:aggregate}), a reminder that three tuning seeds overstate the best configuration.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig3_lr_sensitivity.pdf}
+  \caption{Learning-rate sensitivity at $W{=}256$ (tuning seeds 0--2). For \cond{adam} and \cond{adamw} the swept
+  rate is $\eta_{\text{Adam}}$; for Muon conditions it is $\eta_{\text{Muon}}$ with $\eta_{\text{Adam}}{=}3{\times}10^{-3}$.
+  Right: mean normalized score used for selection; circles mark the chosen rates.}
+  \label{fig:lr}
+\end{figure}
+
+\subsection{RQ2: actor gradients are much noisier, but Muon on the critic is not reliably better}
+\label{sec:rq2}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig4_grad_snr.pdf}
+  \caption{Gradient SNR of the hidden matrices of the actor (solid) and critic (dashed) over training at $W{=}256$:
+  median over 10 seeds with interquartile band, log scale. The dotted line is $1/(M{-}1)$, the value pure
+  minibatch noise produces with $M{=}8$ minibatches.}
+  \label{fig:snr}
+\end{figure}
+
+The premise of the noise hypothesis holds clearly (Figure~\ref{fig:snr}; Table~\ref{tab:snr} in
+Appendix~\ref{app:tables}). In all 15 game--condition combinations, the critic's gradient SNR exceeds the
+actor's, with $\log_{10}(\text{critic}/\text{actor})$ between 0.84 and 2.06, i.e.\ a ratio of 7 to 115. The
+actor's raw SNR decays toward the pure-noise level of 0.143 early in training and stays close to it. On Asterix
+it is indistinguishable from it (bias-corrected SNR 0.000--0.002), and on Breakout and SpaceInvaders the
+bias-corrected values are small (0.03--0.09). Differences between optimizers within a tower are small compared
+with the gap between the actor and the critic.
+
+The prediction that follows does not hold reliably. \cond{muon\_critic} is the best Muon variant by IQM and in the
+learning-rate sweep, but $P(\cond{muon\_critic} > \cond{muon\_actor}) = 0.56$ [0.43, 0.69] and
+$P(\cond{muon\_critic} > \cond{muon}) = 0.56$ [0.41, 0.71] (Table~\ref{tab:poi} in Appendix~\ref{app:tables}). On
+Breakout, the game where Adam's advantage is largest, both variants that apply Muon to the actor score lowest
+(34.2 and 35.4), while \cond{muon\_critic} scores 45.9; this is consistent with the hypothesis but does not reach
+statistical clarity with 10 seeds.
+
+\subsection{RQ3: an advantage for Muon at the largest width}
+\label{sec:rq3}
+
+\begin{table}[t]
+  \centering
+  \caption{Width sweep on Breakout and SpaceInvaders (10 evaluation seeds per cell). Learning rates are re-tuned
+  at each width. Bold: the 95\% interval of $P(X > \texttt{adam})$ excludes 0.5. IQM uses the two games; at
+  $W{=}256$ the runs are those of Table~\ref{tab:aggregate}.}
+  \label{tab:width}
+  \small
+  \resizebox{\linewidth}{!}{\input{tables/width.tex}}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.85\linewidth]{figures/fig5_width_sweep.pdf}
+  \caption{Width sweep. Left: IQM normalized score over Breakout and SpaceInvaders with 95\% intervals. Right:
+  probability of improvement over Adam at each width.}
+  \label{fig:width}
+\end{figure}
+
+Table~\ref{tab:width} and Figure~\ref{fig:width} show the width sweep. At $W{=}64$ and $W{=}256$, Adam has the
+highest IQM, and no Muon variant beats it reliably. At $W{=}1024$, the order reverses: \cond{muon\_critic} (IQM
+0.999) and \cond{muon} (0.972) are ahead of Adam (0.916), with $P(X > \cond{adam})$ of 0.71 [0.53, 0.88] and
+0.69 [0.51, 0.85]. The change is largest on Breakout, where \cond{muon\_critic} reaches 62.8 against Adam's 50.7,
+while Adam's own Breakout score falls from 67.5 at $W{=}256$ to 50.7 at $W{=}1024$. On SpaceInvaders both Muon
+variants are ahead at $W{=}1024$ (184.9 and 184.7 against 180.8).
+
+Three facts limit this result. First, the trend is not monotone: $P(\cond{muon} > \cond{adam})$ is 0.63, 0.51
+and 0.69 across the three widths, and $P(\cond{muon\_critic} > \cond{adam})$ is 0.39, 0.51 and 0.71. The data
+therefore show an advantage at the largest width, not an advantage that grows steadily with width. Second, both
+intervals at $W{=}1024$ only just exclude 0.5. Third, the result depends on Adam being well tuned at $W{=}1024$.
+The standard re-tuning grid ($10^{-3}$, $3{\times}10^{-3}$, $5{\times}10^{-3}$) put Adam's best rate at its lower
+edge, so after seeing the evaluation results we extended Adam's grid downwards to $10^{-4}$, $3{\times}10^{-4}$
+and $5{\times}10^{-4}$, using tuning seeds only. The selection again chose $10^{-3}$ (mean normalized tuning score
+0.89, against 0.87 at $3{\times}10^{-4}$ and 0.84 at $5{\times}10^{-4}$; Appendix~\ref{app:sweeps}), now an
+interior point, so the evaluation runs were unchanged. This check was post hoc and applied only to the baseline. Two Muon rates at $W{=}64$ remain at
+the edge of their grids; if anything, this would under-tune Muon at that width.
+
+\subsection{Muon keeps neurons alive and features high-rank}
+\label{sec:plasticity}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig6_plasticity.pdf}
+  \caption{Dormant-neuron fraction ($\tau{=}0.1$) and effective rank (srank, $\delta{=}0.01$) of the last hidden
+  layer of each tower over training at $W{=}256$: mean over 10 seeds with 95\% bootstrap bands.}
+  \label{fig:plasticity}
+\end{figure}
+
+The largest differences between optimizers are not in return but in the networks they produce
+(Figure~\ref{fig:plasticity}; Table~\ref{tab:plasticity} in Appendix~\ref{app:tables}). Under Adam, most hidden
+units of the critic become dormant early in training (final dormant fraction 0.85--0.95 across games), and the
+critic's effective rank collapses to 15--42 out of 256. In most towers that Muon trains, the dormant fraction is
+lower and the rank is higher. For example, on SpaceInvaders, the actor's dormant fraction ends at 0.77 under
+Adam and 0.36 under \cond{muon}, and the critic's srank at 18.7 under Adam and 129.4 under \cond{muon}. Comparing
+per-condition confidence intervals, Muon-trained towers end with a lower dormant fraction and a higher srank than
+Adam in all 6 actor cases (\cond{muon} and \cond{muon\_actor} on three games) and in 4 of 6 critic cases; the
+exceptions are \cond{muon\_critic} on Breakout and Asterix. The effect is largest with full \cond{muon}, which
+trains both towers. A tower trained by Adam usually stays close to Adam's values whatever the other tower uses;
+the clearest exception is the actor of \cond{muon\_critic} on SpaceInvaders, whose srank rises from 72.9 to 102.7.
+
+At $W{=}256$, these large representational differences come without a reliable difference in return. They do,
+however, fit the width result: if Muon's benefit comes from using more of the network's capacity, it should
+matter more when there is more capacity to lose. We did not measure plasticity at $W{=}1024$, so this remains a
+hypothesis.
+
+\subsection{Gradient clipping interacts with Muon}
+
+PPO clips the global gradient norm at 0.5 before the optimizer. Muon normalizes its update regardless, so clipping
+barely changes Muon's step. The clipping rate, however, depends on the optimizer (Table~\ref{tab:clip} in
+Appendix~\ref{app:tables}). At $W{=}256$, clipping fires on 33\% of updates under Adam and 62\% under \cond{muon}
+(on Asterix, 10\% against 74\%). For the Adam-trained parameters in a Muon condition (heads and biases), clipping
+is therefore more frequent than in the Adam baseline, a confound that our design shares with any study that keeps
+PPO's default clipping across optimizers.
+
+\section{Discussion and limitations}
+
+\paragraph{What the results support.} In PPO on MinAtar at standard sizes, Muon is a viable drop-in replacement
+for Adam in the hidden layers but not an improvement: with equal tuning, its final scores and sample efficiency
+are statistically indistinguishable from Adam's, with gains on two games offset by a large loss on Breakout. The
+gradient measurements confirm that, in PPO, the actor's gradients are close to pure minibatch noise while the
+critic's are not, which is the regime in which \citet{fan2026pion} predict Muon to struggle. Yet applying Muon to
+the noisy actor did not reliably hurt compared with applying it to the clean critic. The clearest effect of Muon
+is on the representation: it prevents most of the neuron dormancy and rank collapse that Adam shows.
+
+\paragraph{What the results suggest.} Muon's position relative to Adam is best at $W{=}1024$, where both Muon
+variants beat Adam with probability about 0.7. Together with the representation results, this points to a
+possible benefit of Muon when networks are large relative to the task, which would be worth testing with more
+games, more seeds and larger widths.
+
+\paragraph{Limitations.}
+\begin{itemize}
+  \item \textbf{Scope.} Three MinAtar games (two in the width sweep), one algorithm, 10M steps. MinAtar networks
+  are small, and conclusions may not transfer to larger observation spaces or other algorithms.
+  \item \textbf{Statistical power.} With 10 seeds per cell, effects of the size we observe at $W{=}256$ (probability
+  of improvement around 0.55--0.6) cannot be resolved. Our null result at $W{=}256$ rules out large effects, not
+  small ones.
+  \item \textbf{Tuning.} Learning rates were chosen with 3 tuning seeds; the width sweep re-tuned only 3 values per
+  condition (6 for Adam at $W{=}1024$). The Muon momentum, PPO hyperparameters and clipping were not tuned per
+  optimizer.
+  \item \textbf{Post-hoc baseline check.} The extension of Adam's grid at $W{=}1024$ was decided after seeing the
+  evaluation results. It favoured the baseline and did not change the selected rate.
+  \item \textbf{Hardware.} $W{=}1024$ ran on a different GPU from the other widths. Both run in full fp32, but runs
+  are not bitwise comparable across widths.
+  \item \textbf{SNR estimator.} With 8 minibatches, the raw SNR estimate is biased upward at low SNR; we report the
+  bias-corrected value, which can be noisy when the signal is near zero.
+\end{itemize}
+
+\section{Conclusion}
+
+We compared Muon with tuned Adam in PPO on MinAtar under equal tuning and with held-out seeds. Muon does not
+reliably improve final return or sample efficiency at the standard width, applying it only to the critic is not
+reliably better than applying it only to the actor even though actor gradients are close to pure noise, and an
+advantage for Muon appears only at the largest width we tested. Muon does markedly change what the network
+learns, keeping far more neurons active and features higher-rank. We release the code, every raw result file and
+the analysis scripts that produce every number in this paper.
+
+\paragraph{Reproducibility.} The code, job files, raw per-seed results (scores, curves and diagnostics), selected
+learning rates and analysis scripts are at \coderepo. \texttt{analysis/analyze.py} regenerates every figure and
+table from the raw results, and \texttt{paper/make\_paper\_assets.py} builds the tables in this paper from its
+output. All package versions are pinned and recorded in every result file.
+
+\paragraph{Acknowledgments.} Experiments used free GPU time on Kaggle and rented GPU time on RunPod.
+
+\bibliography{references}
+\bibliographystyle{tmlr}
+
+\appendix
+
+\section{Hyperparameters}
+\label{app:hparams}
+
+\begin{table}[h]
+  \centering
+  \caption{PPO hyperparameters (PureJaxRL MinAtar configuration), identical for every condition, and optimizer
+  settings.}
+  \label{tab:hparams}
+  \small
+  \begin{tabular}{ll}
+    \toprule
+    Parallel environments & 64 \\
+    Steps per rollout & 128 \\
+    Updates per run & 1{,}220 (9{,}994{,}240 environment steps) \\
+    Epochs per update / minibatches & 4 / 8 (minibatch size 1{,}024) \\
+    Discount $\gamma$ / GAE $\lambda$ & 0.99 / 0.95 \\
+    PPO clip $\epsilon$ & 0.2 \\
+    Entropy / value coefficients & 0.01 / 0.5 \\
+    Max gradient norm (global) & 0.5 \\
+    Learning-rate schedule & linear decay to 0, applied to $\eta_{\text{Adam}}$ and $\eta_{\text{Muon}}$ \\
+    Activation & ReLU \\
+    \midrule
+    Adam $\beta_1, \beta_2, \epsilon$ & 0.9, 0.999, $10^{-5}$ \\
+    AdamW weight decay & $10^{-4}$ (all parameters) \\
+    Muon momentum & 0.95 (exponential moving average), Nesterov \\
+    Newton--Schulz & 5 steps, coefficients $(3.4445, -4.7750, 2.0315)$ \\
+    Muon shape scaling & $\sqrt{\max(1, d_{\text{out}}/d_{\text{in}})}$ \\
+    \midrule
+    Score & mean return of episodes finished in the last 61 updates \\
+    Diagnostics interval & every 12 updates (102 points per run) \\
+    Dormant threshold $\tau$ / srank $\delta$ & 0.1 / 0.01 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Learning-rate sweeps}
+\label{app:sweeps}
+
+Mean score over tuning seeds 0--2 for every configuration tried, and the mean normalized score used for selection.
+Phase-1 rows ($W{=}256$) are normalized over all phase-1 configurations; phase-3 rows over all configurations
+tuned at that width, on Breakout and SpaceInvaders only.
+
+{\small
+\setlength{\tabcolsep}{5pt}
+\input{tables/lr_sweeps.tex}
+}
+
+\section{Additional tables}
+\label{app:tables}
+
+\begin{table}[h]
+  \centering
+  \caption{Pairwise probability of improvement at $W{=}256$ (3 games $\times$ 10 seeds).}
+  \label{tab:poi}
+  \small
+  \input{tables/poi_pairs.tex}
+\end{table}
+
+\begin{table}[h]
+  \centering
+  \caption{Gradient SNR of hidden matrices at $W{=}256$, averaged over training, mean over 10 seeds with 95\%
+  bootstrap interval. Pure noise gives a raw SNR of $1/7 \approx 0.143$ and a bias-corrected SNR of 0.}
+  \label{tab:snr}
+  \small
+  \resizebox{\linewidth}{!}{\input{tables/snr.tex}}
+\end{table}
+
+\begin{table}[h]
+  \centering
+  \caption{Dormant-neuron fraction and srank of the last hidden layer at the end of training ($W{=}256$), mean
+  over 10 seeds with 95\% bootstrap interval.}
+  \label{tab:plasticity}
+  \small
+  \resizebox{\linewidth}{!}{\input{tables/plasticity.tex}}
+\end{table}
+
+\begin{table}[h]
+  \centering
+  \caption{Fraction of updates on which global gradient-norm clipping fired ($W{=}256$, mean over seeds and
+  training).}
+  \label{tab:clip}
+  \small
+  \input{tables/clip.tex}
+\end{table}
+
+\section{Compute}
+\label{app:compute}
+
+\begin{table}[h]
+  \centering
+  \caption{GPU time by phase. Runs are seeds $\times$ configurations, each 10M environment steps. GPU-hours
+  include compilation and are shared across vectorized runs.}
+  \label{tab:compute}
+  \small
+  \input{tables/compute.tex}
+\end{table}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig1b_learning_curves_width.pdf}
+  \caption{Learning curves in the width sweep (mean and 95\% bootstrap band over 10 evaluation seeds).}
+  \label{fig:curves-width}
+\end{figure}
+
+\end{document}

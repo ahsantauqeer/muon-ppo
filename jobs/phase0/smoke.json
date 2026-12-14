@@ -1,0 +1,10 @@
+{
+  "name": "phase0_smoke",
+  "phase": "smoke",
+  "base_config": "configs/ppo_minatar.json",
+  "overrides": {"TOTAL_TIMESTEPS": 1000000},
+  "runs": [
+    {"condition": "adam", "game": "Breakout-MinAtar", "width": 256, "lr_adam": 0.005, "lr_muon": null, "seeds": [1000]},
+    {"condition": "muon", "game": "Breakout-MinAtar", "width": 256, "lr_adam": 0.005, "lr_muon": 0.02, "seeds": [1000]}
+  ]
+}

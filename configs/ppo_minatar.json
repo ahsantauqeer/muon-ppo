@@ -1,0 +1,19 @@
+{
+  "_source": "PureJaxRL examples/brax_minatar.ipynb, 'PPO Gymnax MinAtar' config cell (github.com/luchris429/purejaxrl, commit 31756b1). LR there is 5e-3; here the learning rates are set per run by the job file (lr_adam, lr_muon). WIDTH is 256 (spec section 5) instead of PureJaxRL's 64. NUM_LOG_POINTS and SCORE_FRACTION are logging settings added by this project.",
+  "NUM_ENVS": 64,
+  "NUM_STEPS": 128,
+  "TOTAL_TIMESTEPS": 10000000,
+  "UPDATE_EPOCHS": 4,
+  "NUM_MINIBATCHES": 8,
+  "GAMMA": 0.99,
+  "GAE_LAMBDA": 0.95,
+  "CLIP_EPS": 0.2,
+  "ENT_COEF": 0.01,
+  "VF_COEF": 0.5,
+  "MAX_GRAD_NORM": 0.5,
+  "ACTIVATION": "relu",
+  "ANNEAL_LR": true,
+  "WIDTH": 256,
+  "NUM_LOG_POINTS": 100,
+  "SCORE_FRACTION": 0.05
+}

@@ -1,0 +1,28 @@
+job phase1b_002: 5 entries, 5 to run, 1 batches
+/usr/local/lib/python3.13/dist-packages/jaxlib/plugin_support.py:91: RuntimeWarning: JAX plugin jax_cuda13_plugin version 0.11.1 is installed, but it is not compatible with the installed jaxlib version 0.10.2, so it will not be used.
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/pandas/core/arrays/masked.py:63: UserWarning: Pandas requires version '1.5.0' or newer of 'bottleneck' (version '1.4.2' currently installed).
+  from pandas.core import (
+Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/jax/_src/xla_bridge.py", line 508, in discover_pjrt_plugins
+    plugin_module.initialize()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/jax_plugins/xla_cuda12/__init__.py", line 373, in initialize
+    c_api = xb.register_plugin(
+        'cuda', priority=500, library_path=str(path), options=options
+    )
+  File "/usr/local/lib/python3.13/dist-packages/jax/_src/xla_bridge.py", line 650, in register_plugin
+    c_api = xla_client.load_pjrt_plugin_dynamically(plugin_name, library_path)
+  File "/usr/local/lib/python3.13/dist-packages/jaxlib/xla_client.py", line 115, in load_pjrt_plugin_dynamically
+    return _xla.load_pjrt_plugin(plugin_name, library_path, c_api=None)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jax.errors.JaxRuntimeError: ALREADY_EXISTS: PJRT_Api already exists for device type cuda
+device: Tesla T4 (gpu); jax 0.10.2
+[run] muon_actor Asterix-MinAtar w256: 15 runs (5 entries), 10,000,000 steps
+      compile 31.6s, run 847.1s
+[done] muon_actor__Asterix-MinAtar__w256__la0.003__lm0.001__s0-2__T10000000: scores [13.25, 12.50, 15.49]
+[done] muon_actor__Asterix-MinAtar__w256__la0.003__lm0.003__s0-2__T10000000: scores [24.33, 20.01, 20.37]
+[done] muon_actor__Asterix-MinAtar__w256__la0.003__lm0.01__s0-2__T10000000: scores [30.03, 21.12, 17.66]
+[done] muon_actor__Asterix-MinAtar__w256__la0.003__lm0.03__s0-2__T10000000: scores [8.99, 8.60, 5.56]
+[done] muon_actor__Asterix-MinAtar__w256__la0.003__lm0.1__s0-2__T10000000: scores [0.51, 0.49, 0.49]

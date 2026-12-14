@@ -1,0 +1,105 @@
+job phase3_tune_a_w64_000: 6 entries, 6 to run, 2 batches
+/usr/local/lib/python3.13/dist-packages/jaxlib/plugin_support.py:91: RuntimeWarning: JAX plugin jax_cuda13_plugin version 0.11.1 is installed, but it is not compatible with the installed jaxlib version 0.10.2, so it will not be used.
+  warnings.warn(
+Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/jax/_src/xla_bridge.py", line 508, in discover_pjrt_plugins
+    plugin_module.initialize()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/jax_plugins/xla_cuda12/__init__.py", line 373, in initialize
+    c_api = xb.register_plugin(
+        'cuda', priority=500, library_path=str(path), options=options
+    )
+  File "/usr/local/lib/python3.13/dist-packages/jax/_src/xla_bridge.py", line 650, in register_plugin
+    c_api = xla_client.load_pjrt_plugin_dynamically(plugin_name, library_path)
+  File "/usr/local/lib/python3.13/dist-packages/jaxlib/xla_client.py", line 115, in load_pjrt_plugin_dynamically
+    return _xla.load_pjrt_plugin(plugin_name, library_path, c_api=None)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jax.errors.JaxRuntimeError: ALREADY_EXISTS: PJRT_Api already exists for device type cuda
+device: Tesla T4 (gpu); jax 0.10.2
+[run] adam Breakout-MinAtar w64: 9 runs (3 entries), 10,000,000 steps
+      compile 15.2s, run 84.5s
+[done] adam__Breakout-MinAtar__w64__la0.001__lmnone__s0-2__T10000000: scores [7.00, 22.99, 40.88]
+[done] adam__Breakout-MinAtar__w64__la0.003__lmnone__s0-2__T10000000: scores [51.99, 71.43, 72.71]
+[done] adam__Breakout-MinAtar__w64__la0.005__lmnone__s0-2__T10000000: scores [58.53, 55.95, 39.52]
+[run] adam SpaceInvaders-MinAtar w64: 9 runs (3 entries), 10,000,000 steps
+      compile 14.5s, run 119.5s
+[done] adam__SpaceInvaders-MinAtar__w64__la0.001__lmnone__s0-2__T10000000: scores [165.15, 157.98, 164.29]
+[done] adam__SpaceInvaders-MinAtar__w64__la0.003__lmnone__s0-2__T10000000: scores [169.92, 164.26, 172.39]
+[done] adam__SpaceInvaders-MinAtar__w64__la0.005__lmnone__s0-2__T10000000: scores [167.06, 164.36, 178.77]
+job phase3_tune_b_w64_000: 12 entries, 12 to run, 4 batches
+/usr/local/lib/python3.13/dist-packages/jaxlib/plugin_support.py:91: RuntimeWarning: JAX plugin jax_cuda13_plugin version 0.11.1 is installed, but it is not compatible with the installed jaxlib version 0.10.2, so it will not be used.
+  warnings.warn(
+Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda13.initialize()
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/jax/_src/xla_bridge.py", line 508, in discover_pjrt_plugins
+    plugin_module.initialize()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/jax_plugins/xla_cuda13/__init__.py", line 373, in initialize
+    c_api = xb.register_plugin(
+        'cuda', priority=500, library_path=str(path), options=options
+    )
+  File "/usr/local/lib/python3.13/dist-packages/jax/_src/xla_bridge.py", line 650, in register_plugin
+    c_api = xla_client.load_pjrt_plugin_dynamically(plugin_name, library_path)
+  File "/usr/local/lib/python3.13/dist-packages/jaxlib/xla_client.py", line 115, in load_pjrt_plugin_dynamically
+    return _xla.load_pjrt_plugin(plugin_name, library_path, c_api=None)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jax.errors.JaxRuntimeError: ALREADY_EXISTS: PJRT_Api already exists for device type cuda
+device: Tesla T4 (gpu); jax 0.10.2
+[run] muon Breakout-MinAtar w64: 9 runs (3 entries), 10,000,000 steps
+      compile 15.2s, run 116.5s
+[done] muon__Breakout-MinAtar__w64__la0.003__lm0.001__s0-2__T10000000: scores [17.46, 13.85, 28.25]
+[done] muon__Breakout-MinAtar__w64__la0.003__lm0.003__s0-2__T10000000: scores [27.87, 15.47, 39.41]
+[done] muon__Breakout-MinAtar__w64__la0.003__lm0.01__s0-2__T10000000: scores [28.33, 26.44, 57.59]
+[run] muon SpaceInvaders-MinAtar w64: 9 runs (3 entries), 10,000,000 steps
+      compile 13.9s, run 153.5s
+[done] muon__SpaceInvaders-MinAtar__w64__la0.003__lm0.001__s0-2__T10000000: scores [156.80, 150.25, 157.16]
+[done] muon__SpaceInvaders-MinAtar__w64__la0.003__lm0.003__s0-2__T10000000: scores [164.80, 169.73, 165.25]
+[done] muon__SpaceInvaders-MinAtar__w64__la0.003__lm0.01__s0-2__T10000000: scores [169.29, 183.20, 182.72]
+[run] muon_critic Breakout-MinAtar w64: 9 runs (3 entries), 10,000,000 steps
+      compile 14.1s, run 102.9s
+[done] muon_critic__Breakout-MinAtar__w64__la0.003__lm0.003__s0-2__T10000000: scores [56.35, 76.87, 29.49]
+[done] muon_critic__Breakout-MinAtar__w64__la0.003__lm0.01__s0-2__T10000000: scores [24.47, 86.40, 33.04]
+[done] muon_critic__Breakout-MinAtar__w64__la0.003__lm0.03__s0-2__T10000000: scores [87.01, 22.97, 18.94]
+[run] muon_critic SpaceInvaders-MinAtar w64: 9 runs (3 entries), 10,000,000 steps
+      compile 13.6s, run 135.3s
+[done] muon_critic__SpaceInvaders-MinAtar__w64__la0.003__lm0.003__s0-2__T10000000: scores [171.66, 169.23, 161.67]
+[done] muon_critic__SpaceInvaders-MinAtar__w64__la0.003__lm0.01__s0-2__T10000000: scores [169.93, 168.61, 171.14]
+[done] muon_critic__SpaceInvaders-MinAtar__w64__la0.003__lm0.03__s0-2__T10000000: scores [172.37, 176.37, 165.60]
+job phase3_main_w64_000: 6 entries, 6 to run, 6 batches
+/usr/local/lib/python3.13/dist-packages/jaxlib/plugin_support.py:91: RuntimeWarning: JAX plugin jax_cuda13_plugin version 0.11.1 is installed, but it is not compatible with the installed jaxlib version 0.10.2, so it will not be used.
+  warnings.warn(
+Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda13.initialize()
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/jax/_src/xla_bridge.py", line 508, in discover_pjrt_plugins
+    plugin_module.initialize()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/jax_plugins/xla_cuda13/__init__.py", line 373, in initialize
+    c_api = xb.register_plugin(
+        'cuda', priority=500, library_path=str(path), options=options
+    )
+  File "/usr/local/lib/python3.13/dist-packages/jax/_src/xla_bridge.py", line 650, in register_plugin
+    c_api = xla_client.load_pjrt_plugin_dynamically(plugin_name, library_path)
+  File "/usr/local/lib/python3.13/dist-packages/jaxlib/xla_client.py", line 115, in load_pjrt_plugin_dynamically
+    return _xla.load_pjrt_plugin(plugin_name, library_path, c_api=None)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jax.errors.JaxRuntimeError: ALREADY_EXISTS: PJRT_Api already exists for device type cuda
+device: Tesla T4 (gpu); jax 0.10.2
+[run] adam Breakout-MinAtar w64: 10 runs (1 entries), 10,000,000 steps
+      compile 14.6s, run 92.5s
+[done] adam__Breakout-MinAtar__w64__la0.003__lmnone__s100-109__T10000000: scores [85.94, 80.29, 58.26, 43.79, 55.64, 39.03, 22.51, 57.21, 14.49, 44.62]
+[run] adam SpaceInvaders-MinAtar w64: 10 runs (1 entries), 10,000,000 steps
+      compile 13.4s, run 125.5s
+[done] adam__SpaceInvaders-MinAtar__w64__la0.003__lmnone__s100-109__T10000000: scores [171.86, 172.92, 170.47, 176.05, 166.76, 165.05, 169.02, 172.47, 175.62, 166.19]
+[run] muon Breakout-MinAtar w64: 10 runs (1 entries), 10,000,000 steps
+      compile 14.0s, run 123.3s
+[done] muon__Breakout-MinAtar__w64__la0.003__lm0.01__s100-109__T10000000: scores [23.46, 28.83, 28.40, 68.08, 25.96, 29.48, 28.70, 28.43, 28.24, 57.08]
+[run] muon SpaceInvaders-MinAtar w64: 10 runs (1 entries), 10,000,000 steps
+      compile 13.7s, run 162.0s
+[done] muon__SpaceInvaders-MinAtar__w64__la0.003__lm0.01__s100-109__T10000000: scores [180.89, 175.57, 184.26, 174.48, 179.50, 179.55, 183.71, 179.56, 180.52, 182.40]
+[run] muon_critic Breakout-MinAtar w64: 10 runs (1 entries), 10,000,000 steps
+      compile 14.1s, run 109.1s
+[done] muon_critic__Breakout-MinAtar__w64__la0.003__lm0.003__s100-109__T10000000: scores [41.26, 38.84, 27.46, 12.48, 56.67, 60.61, 42.97, 43.38, 22.51, 45.09]
+[run] muon_critic SpaceInvaders-MinAtar w64: 10 runs (1 entries), 10,000,000 steps
+      compile 13.7s, run 143.6s
+[done] muon_critic__SpaceInvaders-MinAtar__w64__la0.003__lm0.003__s100-109__T10000000: scores [163.70, 175.71, 170.26, 168.16, 162.50, 169.43, 172.30, 173.59, 169.95, 172.34]

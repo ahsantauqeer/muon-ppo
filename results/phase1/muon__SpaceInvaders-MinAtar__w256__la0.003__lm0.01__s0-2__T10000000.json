@@ -1,0 +1,78 @@
+{
+ "id": "muon__SpaceInvaders-MinAtar__w256__la0.003__lm0.01__s0-2__T10000000",
+ "job": "phase1b_000",
+ "phase": "phase1",
+ "condition": "muon",
+ "game": "SpaceInvaders-MinAtar",
+ "width": 256,
+ "lr_adam": 0.003,
+ "lr_muon": 0.01,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "scores": [
+  182.88710021972656,
+  184.15830993652344,
+  185.46185302734375
+ ],
+ "score_definition": "mean return of episodes finished in the last 61 of 1220 updates (last 5% of training steps)",
+ "config": {
+  "NUM_ENVS": 64,
+  "NUM_STEPS": 128,
+  "TOTAL_TIMESTEPS": 10000000,
+  "UPDATE_EPOCHS": 4,
+  "NUM_MINIBATCHES": 8,
+  "GAMMA": 0.99,
+  "GAE_LAMBDA": 0.95,
+  "CLIP_EPS": 0.2,
+  "ENT_COEF": 0.01,
+  "VF_COEF": 0.5,
+  "MAX_GRAD_NORM": 0.5,
+  "ACTIVATION": "relu",
+  "ANNEAL_LR": true,
+  "WIDTH": 256,
+  "NUM_LOG_POINTS": 100,
+  "SCORE_FRACTION": 0.05,
+  "ENV_NAME": "SpaceInvaders-MinAtar"
+ },
+ "derived": {
+  "NUM_UPDATES": 1220,
+  "MINIBATCH_SIZE": 1024,
+  "DIAG_INTERVAL": 12,
+  "NUM_DIAG_POINTS": 102,
+  "STEPS_PER_UPDATE": 8192,
+  "SCORE_UPDATES": 61
+ },
+ "timing": {
+  "compile_s": 16.589788913726807,
+  "run_s": 1344.301195383072,
+  "batch_runs": 15,
+  "device_kind": "Tesla T4",
+  "platform": "gpu"
+ },
+ "versions": {
+  "python": "3.13.16",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "jax": "0.10.2",
+  "jaxlib": "0.10.2",
+  "flax": "0.12.8",
+  "optax": "0.2.9",
+  "distrax": "0.1.9",
+  "gymnax": "1.1.0",
+  "chex": "0.1.92",
+  "numpy": "2.4.6",
+  "rliable": "1.2.0",
+  "jax-cuda12-plugin": "0.10.2",
+  "jax-cuda13-plugin": "0.11.1"
+ },
+ "finished_utc": "2026-12-13T19:08:18Z",
+ "argv": [
+  "/kaggle/working/muonppo-repo/muonppo/run.py",
+  "--job",
+  "jobs/phase1b/job_000.json",
+  "--out",
+  "/kaggle/working/results"
+ ]
+}

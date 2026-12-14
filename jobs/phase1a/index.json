@@ -1,0 +1,26 @@
+{
+ "stage": "phase1a",
+ "widths": null,
+ "phase": "phase1",
+ "cost_source": "FALLBACK GUESS (no timing results)",
+ "sec_per_run_per_M_steps": {
+  "64": 6.0,
+  "256": 15.0,
+  "1024": 120.0
+ },
+ "compile_s": 60.0,
+ "jobs": [
+  {
+   "file": "jobs/phase1a/job_000.json",
+   "runs": 54,
+   "est_hours": 2.3
+  },
+  {
+   "file": "jobs/phase1a/job_001.json",
+   "runs": 54,
+   "est_hours": 2.3
+  }
+ ],
+ "total_runs": 108,
+ "total_est_hours": 4.6
+}

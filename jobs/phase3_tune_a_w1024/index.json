@@ -1,0 +1,23 @@
+{
+ "stage": "phase3_tune_a",
+ "widths": [
+  1024
+ ],
+ "phase": "phase3_tune",
+ "cost_source": "measured on Tesla T4 (4 timing results)",
+ "sec_per_run_per_M_steps": {
+  "256": 7.816763134002686,
+  "1024": 14.107615983486175,
+  "64": 1.8262609839439392
+ },
+ "compile_s": 47.48255372047424,
+ "jobs": [
+  {
+   "file": "jobs/phase3_tune_a_w1024/job_000.json",
+   "runs": 18,
+   "est_hours": 0.73
+  }
+ ],
+ "total_runs": 18,
+ "total_est_hours": 0.73
+}

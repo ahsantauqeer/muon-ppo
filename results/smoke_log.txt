@@ -1,0 +1,8 @@
+job phase0_smoke: 2 entries, 2 to run, 2 batches
+device: cpu (cpu); jax 0.10.2
+[run] adam Breakout-MinAtar w256: 1 runs (1 entries), 1,000,000 steps
+      compile 14.3s, run 115.3s
+[done] adam__Breakout-MinAtar__w256__la5e-3__lmnone__s1000__T1000000: scores [25.90]
+[run] muon Breakout-MinAtar w256: 1 runs (1 entries), 1,000,000 steps
+      compile 12.6s, run 183.5s
+[done] muon__Breakout-MinAtar__w256__la5e-3__lm2e-2__s1000__T1000000: scores [26.72]

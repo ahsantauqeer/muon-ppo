@@ -1,0 +1,23 @@
+# Exact versions used for this study (Python 3.11). Every result file also records
+# the versions it actually ran with (see "versions" in results/*/*.json).
+#
+# GPU (Linux, e.g. Kaggle):  pip install -r requirements.txt "jax[cuda12]==0.10.2"
+# CPU (tests / Windows):     pip install -r requirements.txt
+#   On Windows without long-path support, flax's dependency orbax-checkpoint cannot be
+#   installed; install flax and gymnax with --no-deps (see README) - orbax is not used.
+jax==0.10.2
+jaxlib==0.10.2
+flax==0.12.8
+optax==0.2.9
+distrax==0.1.9
+chex==0.1.92
+gymnax==1.1.0
+numpy==2.4.6
+scipy==1.17.1
+pandas==2.3.3
+matplotlib==3.11.2
+seaborn==0.13.2
+rliable==1.2.0
+arch==7.2.0
+pytest==9.2.0
+pytest-xdist==3.9.0

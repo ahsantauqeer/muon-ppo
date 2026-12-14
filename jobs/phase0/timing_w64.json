@@ -1,0 +1,30 @@
+{
+  "name": "phase0_timing_w64",
+  "phase": "timing",
+  "base_config": "configs/ppo_minatar.json",
+  "_note": "Kaggle T4. W=64 timing for the phase-3 W=64 jobs: 2M steps (time is linear in steps), 10 seeds vmapped.",
+  "overrides": {
+    "TOTAL_TIMESTEPS": 2000000
+  },
+  "runs": [
+    {
+      "condition": "muon",
+      "game": "SpaceInvaders-MinAtar",
+      "width": 64,
+      "lr_adam": 0.005,
+      "lr_muon": 0.02,
+      "seeds": [
+        1000,
+        1001,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006,
+        1007,
+        1008,
+        1009
+      ]
+    }
+  ]
+}

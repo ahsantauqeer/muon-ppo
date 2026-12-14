@@ -1,0 +1,10 @@
+{
+  "name": "phase0_timing_w256",
+  "phase": "timing",
+  "base_config": "configs/ppo_minatar.json",
+  "_note": "Spec phase 0: wall-clock per 10M-step run with 10 seeds vmapped, W=256. Seeds 1000+ are used only for timing/smoke, never for results.",
+  "runs": [
+    {"condition": "adam", "game": "Breakout-MinAtar", "width": 256, "lr_adam": 0.005, "lr_muon": null, "seeds": [1000,1001,1002,1003,1004,1005,1006,1007,1008,1009]},
+    {"condition": "muon", "game": "Breakout-MinAtar", "width": 256, "lr_adam": 0.005, "lr_muon": 0.02, "seeds": [1000,1001,1002,1003,1004,1005,1006,1007,1008,1009]}
+  ]
+}

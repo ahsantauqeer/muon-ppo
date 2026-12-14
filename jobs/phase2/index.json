@@ -1,0 +1,26 @@
+{
+ "stage": "phase2",
+ "widths": null,
+ "phase": "phase2",
+ "cost_source": "measured on Tesla T4 (3 timing results)",
+ "sec_per_run_per_M_steps": {
+  "256": 7.816763134002686,
+  "64": 1.8262609839439392,
+  "1024": 125.06821014404298
+ },
+ "compile_s": 22.984983205795288,
+ "jobs": [
+  {
+   "file": "jobs/phase2/job_000.json",
+   "runs": 80,
+   "est_hours": 1.79
+  },
+  {
+   "file": "jobs/phase2/job_001.json",
+   "runs": 70,
+   "est_hours": 1.56
+  }
+ ],
+ "total_runs": 150,
+ "total_est_hours": 3.35
+}

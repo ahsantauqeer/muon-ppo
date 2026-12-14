@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.jax_cache/
+.pytest_cache/
+.venv/
+results/**/*.json.tmp
+# LaTeX build outputs
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.synctex.gz

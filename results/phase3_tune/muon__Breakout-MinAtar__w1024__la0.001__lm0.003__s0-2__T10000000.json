@@ -1,0 +1,77 @@
+{
+ "id": "muon__Breakout-MinAtar__w1024__la0.001__lm0.003__s0-2__T10000000",
+ "job": "phase3_tune_b_w1024_000",
+ "phase": "phase3_tune",
+ "condition": "muon",
+ "game": "Breakout-MinAtar",
+ "width": 1024,
+ "lr_adam": 0.001,
+ "lr_muon": 0.003,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "scores": [
+  28.917081832885742,
+  42.38351821899414,
+  40.21857452392578
+ ],
+ "score_definition": "mean return of episodes finished in the last 61 of 1220 updates (last 5% of training steps)",
+ "config": {
+  "NUM_ENVS": 64,
+  "NUM_STEPS": 128,
+  "TOTAL_TIMESTEPS": 10000000,
+  "UPDATE_EPOCHS": 4,
+  "NUM_MINIBATCHES": 8,
+  "GAMMA": 0.99,
+  "GAE_LAMBDA": 0.95,
+  "CLIP_EPS": 0.2,
+  "ENT_COEF": 0.01,
+  "VF_COEF": 0.5,
+  "MAX_GRAD_NORM": 0.5,
+  "ACTIVATION": "relu",
+  "ANNEAL_LR": true,
+  "WIDTH": 1024,
+  "NUM_LOG_POINTS": 100,
+  "SCORE_FRACTION": 0.05,
+  "ENV_NAME": "Breakout-MinAtar"
+ },
+ "derived": {
+  "NUM_UPDATES": 1220,
+  "MINIBATCH_SIZE": 1024,
+  "DIAG_INTERVAL": 12,
+  "NUM_DIAG_POINTS": 102,
+  "STEPS_PER_UPDATE": 8192,
+  "SCORE_UPDATES": 61
+ },
+ "timing": {
+  "compile_s": 47.93499422073364,
+  "run_s": 726.6698479652405,
+  "batch_runs": 9,
+  "device_kind": "NVIDIA GeForce RTX 4090",
+  "platform": "gpu"
+ },
+ "versions": {
+  "python": "3.11.11",
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "jax": "0.10.2",
+  "jaxlib": "0.10.2",
+  "flax": "0.12.8",
+  "optax": "0.2.9",
+  "distrax": "0.1.9",
+  "gymnax": "1.1.0",
+  "chex": "0.1.92",
+  "numpy": "2.4.6",
+  "rliable": "1.2.0",
+  "jax-cuda12-plugin": "0.10.2"
+ },
+ "finished_utc": "2026-12-14T12:56:40Z",
+ "argv": [
+  "/root/repo/muonppo/run.py",
+  "--job",
+  "jobs/phase3_tune_b_w1024/job_000.json",
+  "--out",
+  "results"
+ ]
+}

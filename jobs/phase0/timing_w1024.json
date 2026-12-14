@@ -1,0 +1,30 @@
+{
+  "name": "phase0_timing_w1024",
+  "phase": "timing",
+  "base_config": "configs/ppo_minatar.json",
+  "_note": "RunPod RTX 4090, run FIRST in the RunPod session (~15 min). W=1024 Muon timing: 2M steps, 10 seeds vmapped. Run `python scripts/make_jobs.py --stage <stage> --widths 1024` afterwards to get measured hours before spending more credit (DEVIATIONS.md item 20).",
+  "overrides": {
+    "TOTAL_TIMESTEPS": 2000000
+  },
+  "runs": [
+    {
+      "condition": "muon",
+      "game": "SpaceInvaders-MinAtar",
+      "width": 1024,
+      "lr_adam": 0.005,
+      "lr_muon": 0.02,
+      "seeds": [
+        1000,
+        1001,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006,
+        1007,
+        1008,
+        1009
+      ]
+    }
+  ]
+}

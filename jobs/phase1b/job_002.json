@@ -1,0 +1,68 @@
+{
+ "name": "phase1b_002",
+ "phase": "phase1",
+ "base_config": "configs/ppo_minatar.json",
+ "max_batch": 18,
+ "runs": [
+  {
+   "condition": "muon_actor",
+   "game": "Asterix-MinAtar",
+   "width": 256,
+   "lr_adam": 0.003,
+   "lr_muon": 0.001,
+   "seeds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "condition": "muon_actor",
+   "game": "Asterix-MinAtar",
+   "width": 256,
+   "lr_adam": 0.003,
+   "lr_muon": 0.003,
+   "seeds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "condition": "muon_actor",
+   "game": "Asterix-MinAtar",
+   "width": 256,
+   "lr_adam": 0.003,
+   "lr_muon": 0.01,
+   "seeds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "condition": "muon_actor",
+   "game": "Asterix-MinAtar",
+   "width": 256,
+   "lr_adam": 0.003,
+   "lr_muon": 0.03,
+   "seeds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "condition": "muon_actor",
+   "game": "Asterix-MinAtar",
+   "width": 256,
+   "lr_adam": 0.003,
+   "lr_muon": 0.1,
+   "seeds": [
+    0,
+    1,
+    2
+   ]
+  }
+ ]
+}

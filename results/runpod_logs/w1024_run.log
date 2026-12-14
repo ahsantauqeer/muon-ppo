@@ -1,0 +1,95 @@
+[CudaDevice(id=0)]
+=== timing 12:28:13
+job phase0_timing_w1024: 1 entries, 1 to run, 1 batches
+device: NVIDIA GeForce RTX 4090 (gpu); jax 0.10.2
+[run] muon SpaceInvaders-MinAtar w1024: 10 runs (1 entries), 2,000,000 steps
+      compile 47.5s, run 282.2s
+[done] muon__SpaceInvaders-MinAtar__w1024__la0.005__lm0.02__s1000-1009__T2000000: scores [161.43, 3.00, 153.98, 152.83, 147.72, 150.73, 141.23, 0.00, 167.20, 158.44]
+=== budget check
+phase3_tune_a_w1024: 18 runs in 1 jobs, est 0.7 h (measured on Tesla T4 (4 timing results))
+  jobs/phase3_tune_a_w1024/job_000.json: 18 runs, ~0.73 h
+measured 14.1 s/run/M at W=1024 (measured on Tesla T4 (4 timing results))
+projected phase 3 W=1024: 114 runs, 4.63 h, $4.12 at $0.89/h (cap $5.0)
+=== phase3_tune_a 12:33:49
+job phase3_tune_a_w1024_000: 6 entries, 6 to run, 2 batches
+device: NVIDIA GeForce RTX 4090 (gpu); jax 0.10.2
+[run] adam Breakout-MinAtar w1024: 9 runs (3 entries), 10,000,000 steps
+E1214 12:34:14.625327    3061 cuda_timer.cc:88] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+      compile 42.2s, run 260.4s
+[done] adam__Breakout-MinAtar__w1024__la0.001__lmnone__s0-2__T10000000: scores [87.86, 43.28, 56.71]
+[done] adam__Breakout-MinAtar__w1024__la0.003__lmnone__s0-2__T10000000: scores [24.48, 51.20, 34.56]
+[done] adam__Breakout-MinAtar__w1024__la0.005__lmnone__s0-2__T10000000: scores [38.28, 87.57, 82.34]
+[run] adam SpaceInvaders-MinAtar w1024: 9 runs (3 entries), 10,000,000 steps
+E1214 12:39:16.022247    3081 cuda_timer.cc:88] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+      compile 29.3s, run 254.5s
+[done] adam__SpaceInvaders-MinAtar__w1024__la0.001__lmnone__s0-2__T10000000: scores [186.28, 180.82, 179.59]
+[done] adam__SpaceInvaders-MinAtar__w1024__la0.003__lmnone__s0-2__T10000000: scores [183.27, 3.00, 176.39]
+[done] adam__SpaceInvaders-MinAtar__w1024__la0.005__lmnone__s0-2__T10000000: scores [3.00, 171.79, 0.00]
+
+adam (W=1024):
+  lr=0.001    mean_norm=0.951   Breakout=0.902  SpaceInvaders=1.000
+  lr=0.003    mean_norm=0.592   Breakout=0.527  SpaceInvaders=0.656
+  lr=0.005    mean_norm=0.653   Breakout=1.000  SpaceInvaders=0.306
+  -> chosen lr_adam=0.001 lr_muon=None
+=== phase3_tune_b 12:43:41
+phase3_tune_b_w1024: 36 runs in 1 jobs, est 1.5 h (measured on Tesla T4 (4 timing results))
+  jobs/phase3_tune_b_w1024/job_000.json: 36 runs, ~1.46 h
+job phase3_tune_b_w1024_000: 12 entries, 12 to run, 4 batches
+device: NVIDIA GeForce RTX 4090 (gpu); jax 0.10.2
+[run] muon Breakout-MinAtar w1024: 9 runs (3 entries), 10,000,000 steps
+      compile 47.9s, run 726.7s
+[done] muon__Breakout-MinAtar__w1024__la0.001__lm0.001__s0-2__T10000000: scores [28.19, 28.32, 42.23]
+[done] muon__Breakout-MinAtar__w1024__la0.001__lm0.003__s0-2__T10000000: scores [28.92, 42.38, 40.22]
+[done] muon__Breakout-MinAtar__w1024__la0.001__lm0.01__s0-2__T10000000: scores [28.97, 27.90, 28.96]
+[run] muon SpaceInvaders-MinAtar w1024: 9 runs (3 entries), 10,000,000 steps
+      compile 32.3s, run 799.6s
+[done] muon__SpaceInvaders-MinAtar__w1024__la0.001__lm0.001__s0-2__T10000000: scores [174.62, 168.80, 176.64]
+[done] muon__SpaceInvaders-MinAtar__w1024__la0.001__lm0.003__s0-2__T10000000: scores [187.57, 185.35, 187.98]
+[done] muon__SpaceInvaders-MinAtar__w1024__la0.001__lm0.01__s0-2__T10000000: scores [183.48, 185.24, 184.36]
+[run] muon_critic Breakout-MinAtar w1024: 9 runs (3 entries), 10,000,000 steps
+      compile 20.3s, run 509.5s
+[done] muon_critic__Breakout-MinAtar__w1024__la0.001__lm0.003__s0-2__T10000000: scores [88.53, 90.82, 26.52]
+[done] muon_critic__Breakout-MinAtar__w1024__la0.001__lm0.01__s0-2__T10000000: scores [81.93, 62.56, 87.38]
+[done] muon_critic__Breakout-MinAtar__w1024__la0.001__lm0.03__s0-2__T10000000: scores [24.00, 58.13, 79.13]
+[run] muon_critic SpaceInvaders-MinAtar w1024: 9 runs (3 entries), 10,000,000 steps
+      compile 20.4s, run 544.2s
+[done] muon_critic__SpaceInvaders-MinAtar__w1024__la0.001__lm0.003__s0-2__T10000000: scores [189.21, 184.99, 182.15]
+[done] muon_critic__SpaceInvaders-MinAtar__w1024__la0.001__lm0.01__s0-2__T10000000: scores [179.80, 177.85, 186.97]
+[done] muon_critic__SpaceInvaders-MinAtar__w1024__la0.001__lm0.03__s0-2__T10000000: scores [182.13, 175.87, 174.91]
+
+muon (W=1024):
+  lr=0.001    mean_norm=0.674   Breakout=0.423  SpaceInvaders=0.926
+  lr=0.003    mean_norm=0.739   Breakout=0.479  SpaceInvaders=1.000
+  lr=0.01     mean_norm=0.677   Breakout=0.367  SpaceInvaders=0.986
+  -> chosen lr_adam=0.001 lr_muon=0.003
+
+muon_critic (W=1024):
+  lr=0.003    mean_norm=0.940   Breakout=0.887  SpaceInvaders=0.992
+  lr=0.01     mean_norm=0.985   Breakout=1.000  SpaceInvaders=0.970
+  lr=0.03     mean_norm=0.822   Breakout=0.694  SpaceInvaders=0.949
+  -> chosen lr_adam=0.001 lr_muon=0.01
+=== phase3_main 13:28:49
+phase3_main_w1024: 60 runs in 1 jobs, est 2.4 h (measured on Tesla T4 (4 timing results))
+  jobs/phase3_main_w1024/job_000.json: 60 runs, ~2.43 h
+job phase3_main_w1024_000: 6 entries, 6 to run, 6 batches
+device: NVIDIA GeForce RTX 4090 (gpu); jax 0.10.2
+[run] adam Breakout-MinAtar w1024: 10 runs (1 entries), 10,000,000 steps
+E1214 13:29:29.922164    8510 cuda_timer.cc:88] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+      compile 42.5s, run 303.2s
+[done] adam__Breakout-MinAtar__w1024__la0.001__lmnone__s100-109__T10000000: scores [44.88, 46.36, 87.12, 58.24, 39.80, 30.31, 25.54, 57.61, 29.00, 87.72]
+[run] adam SpaceInvaders-MinAtar w1024: 10 runs (1 entries), 10,000,000 steps
+      compile 30.3s, run 302.9s
+[done] adam__SpaceInvaders-MinAtar__w1024__la0.001__lmnone__s100-109__T10000000: scores [180.66, 177.55, 177.44, 184.12, 177.81, 182.43, 187.93, 178.88, 176.00, 185.41]
+[run] muon Breakout-MinAtar w1024: 10 runs (1 entries), 10,000,000 steps
+      compile 27.4s, run 795.2s
+[done] muon__Breakout-MinAtar__w1024__la0.001__lm0.003__s100-109__T10000000: scores [66.59, 58.37, 55.32, 69.95, 28.92, 44.85, 90.23, 60.77, 24.46, 54.67]
+[run] muon SpaceInvaders-MinAtar w1024: 10 runs (1 entries), 10,000,000 steps
+      compile 22.9s, run 872.6s
+[done] muon__SpaceInvaders-MinAtar__w1024__la0.001__lm0.003__s100-109__T10000000: scores [183.20, 183.73, 186.45, 186.44, 186.63, 186.82, 183.36, 182.56, 187.83, 181.87]
+[run] muon_critic Breakout-MinAtar w1024: 10 runs (1 entries), 10,000,000 steps
+      compile 21.2s, run 551.3s
+[done] muon_critic__Breakout-MinAtar__w1024__la0.001__lm0.01__s100-109__T10000000: scores [60.76, 83.09, 57.71, 69.83, 68.90, 86.03, 56.26, 25.44, 76.03, 44.38]
+[run] muon_critic SpaceInvaders-MinAtar w1024: 10 runs (1 entries), 10,000,000 steps
+      compile 21.3s, run 595.6s
+[done] muon_critic__SpaceInvaders-MinAtar__w1024__la0.001__lm0.01__s100-109__T10000000: scores [183.86, 185.95, 186.47, 181.17, 187.43, 176.14, 188.64, 186.89, 184.26, 186.17]
+=== ALL_DONE 14:28:41

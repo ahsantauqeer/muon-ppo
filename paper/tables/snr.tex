@@ -1,0 +1,23 @@
+\begin{tabular}{llcccc}
+\toprule
+Game & Condition & Actor SNR & Critic SNR & Actor SNR (bias-corr.) & $\log_{10}$(critic/actor) \\
+\midrule
+Breakout & \texttt{adam} & 0.215 {\scriptsize[0.208, 0.222]} & 18.74 {\scriptsize[13.41, 25.22]} & 0.072 {\scriptsize[0.065, 0.080]} & 1.89 {\scriptsize[1.74, 2.02]} \\
+ & \texttt{adamw} & 0.215 {\scriptsize[0.205, 0.227]} & 23.17 {\scriptsize[16.91, 30.31]} & 0.072 {\scriptsize[0.062, 0.084]} & 1.99 {\scriptsize[1.87, 2.11]} \\
+ & \texttt{muon} & 0.187 {\scriptsize[0.185, 0.190]} & 14.12 {\scriptsize[10.46, 18.22]} & 0.044 {\scriptsize[0.042, 0.047]} & 1.84 {\scriptsize[1.72, 1.95]} \\
+ & \texttt{muon\_critic} & 0.229 {\scriptsize[0.216, 0.242]} & 30.99 {\scriptsize[19.63, 46.89]} & 0.086 {\scriptsize[0.073, 0.100]} & 2.04 {\scriptsize[1.86, 2.21]} \\
+ & \texttt{muon\_actor} & 0.195 {\scriptsize[0.189, 0.202]} & 25.26 {\scriptsize[18.05, 34.76]} & 0.053 {\scriptsize[0.046, 0.059]} & 2.06 {\scriptsize[1.95, 2.19]} \\
+\midrule
+SpaceInvaders & \texttt{adam} & 0.174 {\scriptsize[0.171, 0.177]} & 12.10 {\scriptsize[11.21, 13.06]} & 0.031 {\scriptsize[0.028, 0.034]} & 1.84 {\scriptsize[1.81, 1.87]} \\
+ & \texttt{adamw} & 0.171 {\scriptsize[0.168, 0.174]} & 11.84 {\scriptsize[11.11, 12.83]} & 0.028 {\scriptsize[0.025, 0.031]} & 1.84 {\scriptsize[1.81, 1.87]} \\
+ & \texttt{muon} & 0.170 {\scriptsize[0.166, 0.174]} & 9.33 {\scriptsize[8.52, 10.15]} & 0.027 {\scriptsize[0.023, 0.031]} & 1.74 {\scriptsize[1.70, 1.77]} \\
+ & \texttt{muon\_critic} & 0.173 {\scriptsize[0.169, 0.178]} & 8.64 {\scriptsize[7.89, 9.57]} & 0.030 {\scriptsize[0.026, 0.035]} & 1.69 {\scriptsize[1.66, 1.73]} \\
+ & \texttt{muon\_actor} & 0.171 {\scriptsize[0.167, 0.175]} & 11.97 {\scriptsize[11.18, 12.94]} & 0.028 {\scriptsize[0.025, 0.032]} & 1.84 {\scriptsize[1.81, 1.88]} \\
+\midrule
+Asterix & \texttt{adam} & 0.143 {\scriptsize[0.143, 0.144]} & 1.03 {\scriptsize[0.96, 1.10]} & 0.000 {\scriptsize[0.000, 0.001]} & 0.85 {\scriptsize[0.83, 0.88]} \\
+ & \texttt{adamw} & 0.143 {\scriptsize[0.143, 0.144]} & 1.00 {\scriptsize[0.95, 1.05]} & 0.000 {\scriptsize[0.000, 0.001]} & 0.84 {\scriptsize[0.82, 0.86]} \\
+ & \texttt{muon} & 0.145 {\scriptsize[0.145, 0.146]} & 1.15 {\scriptsize[1.07, 1.25]} & 0.002 {\scriptsize[0.002, 0.003]} & 0.89 {\scriptsize[0.87, 0.93]} \\
+ & \texttt{muon\_critic} & 0.143 {\scriptsize[0.143, 0.144]} & 1.17 {\scriptsize[1.12, 1.21]} & 0.001 {\scriptsize[0.000, 0.001]} & 0.91 {\scriptsize[0.89, 0.93]} \\
+ & \texttt{muon\_actor} & 0.143 {\scriptsize[0.143, 0.144]} & 1.02 {\scriptsize[0.97, 1.08]} & 0.000 {\scriptsize[0.000, 0.001]} & 0.85 {\scriptsize[0.83, 0.87]} \\
+\bottomrule
+\end{tabular}

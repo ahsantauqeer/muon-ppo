@@ -1,0 +1,13 @@
+\begin{tabular}{lccccc}
+\toprule
+ & \multicolumn{3}{c}{Final score (last 5\% of training)} & \multicolumn{2}{c}{Area under curve} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Condition & IQM & Mean & $P(X > \texttt{adam})$ & IQM & $P(X > \texttt{adam})$ \\
+\midrule
+\texttt{adam} & 0.930 {\scriptsize[0.886, 0.993]} & 0.930 {\scriptsize[0.856, 0.998]} & -- & 0.636 {\scriptsize[0.577, 0.688]} & -- \\
+\texttt{adamw} & 0.893 {\scriptsize[0.843, 0.938]} & 0.862 {\scriptsize[0.791, 0.938]} & 0.49 {\scriptsize[0.34, 0.63]} & 0.580 {\scriptsize[0.522, 0.641]} & 0.51 {\scriptsize[0.36, 0.67]} \\
+\texttt{muon} & 0.875 {\scriptsize[0.818, 0.920]} & 0.802 {\scriptsize[0.768, 0.838]} & 0.58 {\scriptsize[0.48, 0.68]} & 0.532 {\scriptsize[0.503, 0.558]} & 0.54 {\scriptsize[0.42, 0.64]} \\
+\texttt{muon\_critic} & 0.935 {\scriptsize[0.877, 1.007]} & 0.888 {\scriptsize[0.824, 0.958]} & 0.61 {\scriptsize[0.48, 0.73]} & 0.601 {\scriptsize[0.556, 0.651]} & 0.56 {\scriptsize[0.42, 0.70]} \\
+\texttt{muon\_actor} & 0.852 {\scriptsize[0.799, 0.890]} & 0.795 {\scriptsize[0.758, 0.835]} & 0.54 {\scriptsize[0.43, 0.65]} & 0.546 {\scriptsize[0.502, 0.594]} & 0.60 {\scriptsize[0.50, 0.70]} \\
+\bottomrule
+\end{tabular}

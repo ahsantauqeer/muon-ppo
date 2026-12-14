@@ -1,0 +1,160 @@
+{
+ "name": "phase2_000",
+ "phase": "phase2",
+ "base_config": "configs/ppo_minatar.json",
+ "max_batch": 18,
+ "runs": [
+  {
+   "condition": "adam",
+   "game": "Breakout-MinAtar",
+   "width": 256,
+   "lr_adam": 0.003,
+   "lr_muon": null,
+   "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109
+   ]
+  },
+  {
+   "condition": "adam",
+   "game": "SpaceInvaders-MinAtar",
+   "width": 256,
+   "lr_adam": 0.003,
+   "lr_muon": null,
+   "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109
+   ]
+  },
+  {
+   "condition": "adam",
+   "game": "Asterix-MinAtar",
+   "width": 256,
+   "lr_adam": 0.003,
+   "lr_muon": null,
+   "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109
+   ]
+  },
+  {
+   "condition": "adamw",
+   "game": "Breakout-MinAtar",
+   "width": 256,
+   "lr_adam": 0.003,
+   "lr_muon": null,
+   "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109
+   ]
+  },
+  {
+   "condition": "adamw",
+   "game": "SpaceInvaders-MinAtar",
+   "width": 256,
+   "lr_adam": 0.003,
+   "lr_muon": null,
+   "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109
+   ]
+  },
+  {
+   "condition": "adamw",
+   "game": "Asterix-MinAtar",
+   "width": 256,
+   "lr_adam": 0.003,
+   "lr_muon": null,
+   "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109
+   ]
+  },
+  {
+   "condition": "muon",
+   "game": "Breakout-MinAtar",
+   "width": 256,
+   "lr_adam": 0.003,
+   "lr_muon": 0.003,
+   "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109
+   ]
+  },
+  {
+   "condition": "muon",
+   "game": "SpaceInvaders-MinAtar",
+   "width": 256,
+   "lr_adam": 0.003,
+   "lr_muon": 0.003,
+   "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109
+   ]
+  }
+ ]
+}

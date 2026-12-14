@@ -1,0 +1,92 @@
+{
+ "id": "muon_critic__Breakout-MinAtar__w256__la0.003__lm0.01__s100-109__T10000000",
+ "job": "phase2_001",
+ "phase": "phase2",
+ "condition": "muon_critic",
+ "game": "Breakout-MinAtar",
+ "width": 256,
+ "lr_adam": 0.003,
+ "lr_muon": 0.01,
+ "seeds": [
+  100,
+  101,
+  102,
+  103,
+  104,
+  105,
+  106,
+  107,
+  108,
+  109
+ ],
+ "scores": [
+  38.97046661376953,
+  45.53845977783203,
+  45.23878860473633,
+  81.35282897949219,
+  28.978424072265625,
+  85.10311126708984,
+  25.474414825439453,
+  44.158023834228516,
+  39.597469329833984,
+  24.422317504882812
+ ],
+ "score_definition": "mean return of episodes finished in the last 61 of 1220 updates (last 5% of training steps)",
+ "config": {
+  "NUM_ENVS": 64,
+  "NUM_STEPS": 128,
+  "TOTAL_TIMESTEPS": 10000000,
+  "UPDATE_EPOCHS": 4,
+  "NUM_MINIBATCHES": 8,
+  "GAMMA": 0.99,
+  "GAE_LAMBDA": 0.95,
+  "CLIP_EPS": 0.2,
+  "ENT_COEF": 0.01,
+  "VF_COEF": 0.5,
+  "MAX_GRAD_NORM": 0.5,
+  "ACTIVATION": "relu",
+  "ANNEAL_LR": true,
+  "WIDTH": 256,
+  "NUM_LOG_POINTS": 100,
+  "SCORE_FRACTION": 0.05,
+  "ENV_NAME": "Breakout-MinAtar"
+ },
+ "derived": {
+  "NUM_UPDATES": 1220,
+  "MINIBATCH_SIZE": 1024,
+  "DIAG_INTERVAL": 12,
+  "NUM_DIAG_POINTS": 102,
+  "STEPS_PER_UPDATE": 8192,
+  "SCORE_UPDATES": 61
+ },
+ "timing": {
+  "compile_s": 17.640865564346313,
+  "run_s": 523.4156885147095,
+  "batch_runs": 10,
+  "device_kind": "Tesla T4",
+  "platform": "gpu"
+ },
+ "versions": {
+  "python": "3.13.16",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "jax": "0.10.2",
+  "jaxlib": "0.10.2",
+  "flax": "0.12.8",
+  "optax": "0.2.9",
+  "distrax": "0.1.9",
+  "gymnax": "1.1.0",
+  "chex": "0.1.92",
+  "numpy": "2.4.6",
+  "rliable": "1.2.0",
+  "jax-cuda12-plugin": "0.10.2",
+  "jax-cuda13-plugin": "0.11.1"
+ },
+ "finished_utc": "2026-12-13T20:35:24Z",
+ "argv": [
+  "/kaggle/working/muonppo-repo/muonppo/run.py",
+  "--job",
+  "jobs/phase2/job_001.json",
+  "--out",
+  "/kaggle/working/results"
+ ]
+}

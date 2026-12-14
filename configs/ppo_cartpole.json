@@ -1,0 +1,20 @@
+{
+  "_source": "PureJaxRL purejaxrl/ppo.py __main__ config (CartPole-v1), commit 31756b1, with NUM_ENVS raised to 32 and TOTAL_TIMESTEPS cut so the unit-test sanity run is fast on CPU. Used only by tests.",
+  "ENV_NAME": "CartPole-v1",
+  "NUM_ENVS": 32,
+  "NUM_STEPS": 64,
+  "TOTAL_TIMESTEPS": 65536,
+  "UPDATE_EPOCHS": 4,
+  "NUM_MINIBATCHES": 4,
+  "GAMMA": 0.99,
+  "GAE_LAMBDA": 0.95,
+  "CLIP_EPS": 0.2,
+  "ENT_COEF": 0.01,
+  "VF_COEF": 0.5,
+  "MAX_GRAD_NORM": 0.5,
+  "ACTIVATION": "tanh",
+  "ANNEAL_LR": true,
+  "WIDTH": 64,
+  "NUM_LOG_POINTS": 10,
+  "SCORE_FRACTION": 0.1
+}

@@ -1,0 +1,17 @@
+\begin{tabular}{rllcccc}
+\toprule
+$W$ & Condition & $\eta_{\text{Adam}}$ / $\eta_{\text{Muon}}$ & Breakout & SpaceInvaders & IQM & $P(X > \texttt{adam})$ \\
+\midrule
+64 & \texttt{adam} & 0.003 & 50.2 {\scriptsize[37.0, 63.4]} & 170.6 {\scriptsize[168.4, 172.9]} & 0.891 {\scriptsize[0.817, 0.921]} & -- \\
+ & \texttt{muon} & 0.003 / 0.01 & 34.7 {\scriptsize[27.3, 44.4]} & 180.0 {\scriptsize[178.1, 181.8]} & 0.791 {\scriptsize[0.690, 0.928]} & 0.63 {\scriptsize[0.50, 0.77]} \\
+ & \texttt{muon\_critic} & 0.003 / 0.003 & 39.1 {\scriptsize[30.3, 47.6]} & 169.8 {\scriptsize[167.2, 172.1]} & 0.818 {\scriptsize[0.753, 0.881]} & 0.39 {\scriptsize[0.21, 0.57]} \\
+\midrule
+256 & \texttt{adam} & 0.003 & 67.5 {\scriptsize[53.7, 79.5]} & 178.0 {\scriptsize[175.8, 180.4]} & 0.979 {\scriptsize[0.941, 1.053]} & -- \\
+ & \texttt{muon} & 0.003 / 0.003 & 34.2 {\scriptsize[29.3, 40.0]} & 183.6 {\scriptsize[181.8, 185.3]} & 0.790 {\scriptsize[0.722, 0.858]} & 0.51 {\scriptsize[0.41, 0.60]} \\
+ & \texttt{muon\_critic} & 0.003 / 0.01 & 45.9 {\scriptsize[34.5, 59.3]} & 182.1 {\scriptsize[179.9, 184.1]} & 0.883 {\scriptsize[0.793, 0.980]} & 0.51 {\scriptsize[0.35, 0.66]} \\
+\midrule
+1024 & \texttt{adam} & 0.001 & 50.7 {\scriptsize[38.4, 64.2]} & 180.8 {\scriptsize[178.6, 183.3]} & 0.916 {\scriptsize[0.824, 0.974]} & -- \\
+ & \texttt{muon} & 0.001 / 0.003 & 55.4 {\scriptsize[43.8, 66.6]} & 184.9 {\scriptsize[183.6, 186.1]} & 0.972 {\scriptsize[0.915, 1.001]} & \textbf{0.69 {\scriptsize[0.51, 0.85]}} \\
+ & \texttt{muon\_critic} & 0.001 / 0.01 & 62.8 {\scriptsize[51.4, 72.9]} & 184.7 {\scriptsize[182.3, 186.6]} & 0.999 {\scriptsize[0.953, 1.023]} & \textbf{0.71 {\scriptsize[0.53, 0.88]}} \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,152 @@
+{
+ "name": "phase3_tune_b_w1024_000",
+ "phase": "phase3_tune",
+ "base_config": "configs/ppo_minatar.json",
+ "max_batch": 18,
+ "runs": [
+  {
+   "condition": "muon",
+   "game": "Breakout-MinAtar",
+   "width": 1024,
+   "lr_adam": 0.001,
+   "lr_muon": 0.001,
+   "seeds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "condition": "muon",
+   "game": "Breakout-MinAtar",
+   "width": 1024,
+   "lr_adam": 0.001,
+   "lr_muon": 0.003,
+   "seeds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "condition": "muon",
+   "game": "Breakout-MinAtar",
+   "width": 1024,
+   "lr_adam": 0.001,
+   "lr_muon": 0.01,
+   "seeds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "condition": "muon",
+   "game": "SpaceInvaders-MinAtar",
+   "width": 1024,
+   "lr_adam": 0.001,
+   "lr_muon": 0.001,
+   "seeds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "condition": "muon",
+   "game": "SpaceInvaders-MinAtar",
+   "width": 1024,
+   "lr_adam": 0.001,
+   "lr_muon": 0.003,
+   "seeds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "condition": "muon",
+   "game": "SpaceInvaders-MinAtar",
+   "width": 1024,
+   "lr_adam": 0.001,
+   "lr_muon": 0.01,
+   "seeds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "condition": "muon_critic",
+   "game": "Breakout-MinAtar",
+   "width": 1024,
+   "lr_adam": 0.001,
+   "lr_muon": 0.003,
+   "seeds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "condition": "muon_critic",
+   "game": "Breakout-MinAtar",
+   "width": 1024,
+   "lr_adam": 0.001,
+   "lr_muon": 0.01,
+   "seeds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "condition": "muon_critic",
+   "game": "Breakout-MinAtar",
+   "width": 1024,
+   "lr_adam": 0.001,
+   "lr_muon": 0.03,
+   "seeds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "condition": "muon_critic",
+   "game": "SpaceInvaders-MinAtar",
+   "width": 1024,
+   "lr_adam": 0.001,
+   "lr_muon": 0.003,
+   "seeds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "condition": "muon_critic",
+   "game": "SpaceInvaders-MinAtar",
+   "width": 1024,
+   "lr_adam": 0.001,
+   "lr_muon": 0.01,
+   "seeds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "condition": "muon_critic",
+   "game": "SpaceInvaders-MinAtar",
+   "width": 1024,
+   "lr_adam": 0.001,
+   "lr_muon": 0.03,
+   "seeds": [
+    0,
+    1,
+    2
+   ]
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+[CudaDevice(id=0)]
+=== tune_a2 17:58:04
+job phase3_tune_a2_w1024_000: 6 entries, 6 to run, 2 batches
+device: NVIDIA GeForce RTX 4090 (gpu); jax 0.10.2
+[run] adam Breakout-MinAtar w1024: 9 runs (3 entries), 10,000,000 steps
+      compile 34.7s, run 295.5s
+[done] adam__Breakout-MinAtar__w1024__la0.0001__lmnone__s0-2__T10000000: scores [6.50, 6.51, 6.50]
+[done] adam__Breakout-MinAtar__w1024__la0.0003__lmnone__s0-2__T10000000: scores [81.51, 80.42, 25.38]
+[done] adam__Breakout-MinAtar__w1024__la0.0005__lmnone__s0-2__T10000000: scores [43.29, 27.98, 93.83]
+[run] adam SpaceInvaders-MinAtar w1024: 9 runs (3 entries), 10,000,000 steps
+      compile 26.4s, run 299.3s
+[done] adam__SpaceInvaders-MinAtar__w1024__la0.0001__lmnone__s0-2__T10000000: scores [151.92, 148.35, 160.63]
+[done] adam__SpaceInvaders-MinAtar__w1024__la0.0003__lmnone__s0-2__T10000000: scores [181.83, 170.49, 174.50]
+[done] adam__SpaceInvaders-MinAtar__w1024__la0.0005__lmnone__s0-2__T10000000: scores [181.04, 183.73, 183.06]
+
+adam (W=1024):
+  lr=0.0001   mean_norm=0.464   Breakout=0.089  SpaceInvaders=0.838
+  lr=0.0003   mean_norm=0.930   Breakout=0.899  SpaceInvaders=0.961
+  lr=0.0005   mean_norm=0.896   Breakout=0.792  SpaceInvaders=1.000
+  lr=0.001    mean_norm=0.950   Breakout=0.902  SpaceInvaders=0.998
+  lr=0.003    mean_norm=0.591   Breakout=0.527  SpaceInvaders=0.655
+  lr=0.005    mean_norm=0.653   Breakout=1.000  SpaceInvaders=0.305
+  -> chosen lr_adam=0.001 lr_muon=None
+chosen lr_adam at W=1024: 0.001
+NO_CHANGE: Adam keeps 1e-3; no main re-run
+=== ALL_DONE 18:09:07

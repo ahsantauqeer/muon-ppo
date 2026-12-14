@@ -1,0 +1,45 @@
+job phase1a_000: 18 entries, 18 to run, 3 batches
+/usr/local/lib/python3.13/dist-packages/jaxlib/plugin_support.py:91: RuntimeWarning: JAX plugin jax_cuda13_plugin version 0.11.1 is installed, but it is not compatible with the installed jaxlib version 0.10.2, so it will not be used.
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/pandas/core/arrays/masked.py:63: UserWarning: Pandas requires version '1.5.0' or newer of 'bottleneck' (version '1.4.2' currently installed).
+  from pandas.core import (
+Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda13.initialize()
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/jax/_src/xla_bridge.py", line 508, in discover_pjrt_plugins
+    plugin_module.initialize()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/jax_plugins/xla_cuda13/__init__.py", line 373, in initialize
+    c_api = xb.register_plugin(
+        'cuda', priority=500, library_path=str(path), options=options
+    )
+  File "/usr/local/lib/python3.13/dist-packages/jax/_src/xla_bridge.py", line 650, in register_plugin
+    c_api = xla_client.load_pjrt_plugin_dynamically(plugin_name, library_path)
+  File "/usr/local/lib/python3.13/dist-packages/jaxlib/xla_client.py", line 115, in load_pjrt_plugin_dynamically
+    return _xla.load_pjrt_plugin(plugin_name, library_path, c_api=None)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jax.errors.JaxRuntimeError: ALREADY_EXISTS: PJRT_Api already exists for device type cuda
+device: Tesla T4 (gpu); jax 0.10.2
+[run] adam Breakout-MinAtar w256: 18 runs (6 entries), 10,000,000 steps
+      compile 18.3s, run 627.3s
+[done] adam__Breakout-MinAtar__w256__la0.0001__lmnone__s0-2__T10000000: scores [6.00, 6.00, 6.00]
+[done] adam__Breakout-MinAtar__w256__la0.0003__lmnone__s0-2__T10000000: scores [7.00, 6.51, 16.97]
+[done] adam__Breakout-MinAtar__w256__la0.001__lmnone__s0-2__T10000000: scores [35.95, 57.23, 50.77]
+[done] adam__Breakout-MinAtar__w256__la0.003__lmnone__s0-2__T10000000: scores [88.52, 44.58, 22.43]
+[done] adam__Breakout-MinAtar__w256__la0.005__lmnone__s0-2__T10000000: scores [74.24, 42.53, 82.09]
+[done] adam__Breakout-MinAtar__w256__la0.01__lmnone__s0-2__T10000000: scores [71.54, 89.48, 89.02]
+[run] adam SpaceInvaders-MinAtar w256: 18 runs (6 entries), 10,000,000 steps
+      compile 16.1s, run 770.2s
+[done] adam__SpaceInvaders-MinAtar__w256__la0.0001__lmnone__s0-2__T10000000: scores [126.23, 128.75, 133.47]
+[done] adam__SpaceInvaders-MinAtar__w256__la0.0003__lmnone__s0-2__T10000000: scores [159.03, 157.91, 159.92]
+[done] adam__SpaceInvaders-MinAtar__w256__la0.001__lmnone__s0-2__T10000000: scores [182.96, 180.57, 179.68]
+[done] adam__SpaceInvaders-MinAtar__w256__la0.003__lmnone__s0-2__T10000000: scores [174.12, 178.96, 177.81]
+[done] adam__SpaceInvaders-MinAtar__w256__la0.005__lmnone__s0-2__T10000000: scores [177.95, 174.29, 177.13]
+[done] adam__SpaceInvaders-MinAtar__w256__la0.01__lmnone__s0-2__T10000000: scores [0.00, 134.59, 3.00]
+[run] adam Asterix-MinAtar w256: 18 runs (6 entries), 10,000,000 steps
+      compile 28.7s, run 673.6s
+[done] adam__Asterix-MinAtar__w256__la0.0001__lmnone__s0-2__T10000000: scores [7.16, 5.74, 5.68]
+[done] adam__Asterix-MinAtar__w256__la0.0003__lmnone__s0-2__T10000000: scores [11.95, 10.81, 13.39]
+[done] adam__Asterix-MinAtar__w256__la0.001__lmnone__s0-2__T10000000: scores [20.28, 18.43, 22.56]
+[done] adam__Asterix-MinAtar__w256__la0.003__lmnone__s0-2__T10000000: scores [19.99, 25.66, 26.29]
+[done] adam__Asterix-MinAtar__w256__la0.005__lmnone__s0-2__T10000000: scores [14.16, 5.73, 11.89]
+[done] adam__Asterix-MinAtar__w256__la0.01__lmnone__s0-2__T10000000: scores [2.56, 0.63, 0.76]

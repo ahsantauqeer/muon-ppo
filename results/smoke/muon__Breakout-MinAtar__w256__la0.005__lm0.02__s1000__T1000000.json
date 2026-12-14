@@ -1,0 +1,72 @@
+{
+ "id": "muon__Breakout-MinAtar__w256__la0.005__lm0.02__s1000__T1000000",
+ "job": "phase0_smoke",
+ "phase": "smoke",
+ "condition": "muon",
+ "game": "Breakout-MinAtar",
+ "width": 256,
+ "lr_adam": 0.005,
+ "lr_muon": 0.02,
+ "seeds": [
+  1000
+ ],
+ "scores": [
+  26.71895408630371
+ ],
+ "score_definition": "mean return of episodes finished in the last 7 of 122 updates (last 5% of training steps)",
+ "config": {
+  "NUM_ENVS": 64,
+  "NUM_STEPS": 128,
+  "TOTAL_TIMESTEPS": 1000000,
+  "UPDATE_EPOCHS": 4,
+  "NUM_MINIBATCHES": 8,
+  "GAMMA": 0.99,
+  "GAE_LAMBDA": 0.95,
+  "CLIP_EPS": 0.2,
+  "ENT_COEF": 0.01,
+  "VF_COEF": 0.5,
+  "MAX_GRAD_NORM": 0.5,
+  "ACTIVATION": "relu",
+  "ANNEAL_LR": true,
+  "WIDTH": 256,
+  "NUM_LOG_POINTS": 100,
+  "SCORE_FRACTION": 0.05,
+  "ENV_NAME": "Breakout-MinAtar"
+ },
+ "derived": {
+  "NUM_UPDATES": 122,
+  "MINIBATCH_SIZE": 1024,
+  "DIAG_INTERVAL": 1,
+  "NUM_DIAG_POINTS": 122,
+  "STEPS_PER_UPDATE": 8192,
+  "SCORE_UPDATES": 7
+ },
+ "timing": {
+  "compile_s": 12.630024909973145,
+  "run_s": 183.5217568874359,
+  "batch_runs": 1,
+  "device_kind": "cpu",
+  "platform": "cpu"
+ },
+ "versions": {
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.22631-SP0",
+  "jax": "0.10.2",
+  "jaxlib": "0.10.2",
+  "flax": "0.12.8",
+  "optax": "0.2.9",
+  "distrax": "0.1.9",
+  "gymnax": "1.1.0",
+  "chex": "0.1.92",
+  "numpy": "2.4.6",
+  "rliable": "1.2.0"
+ },
+ "finished_utc": "2026-12-13T15:14:37Z",
+ "argv": [
+  "C:\\Users\\ahsan\\OneDrive\\Desktop\\Muon PPO Research\\muonppo\\run.py",
+  "--job",
+  "jobs/phase0/smoke.json",
+  "--out",
+  "results"
+ ]
+}

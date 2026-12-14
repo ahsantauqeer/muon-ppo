@@ -1,0 +1,259 @@
+[{"stream_name":"stderr","time":6.963111828,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.9631586930000005,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":7.934483995,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.934514651,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.934519327,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.934522918,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.526275849,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.526307772,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.526311449,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.526313882,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":11.626123706,"data":"code from /kaggle/input/datasets/mohammedahsantauqeer/muon-ppo-code\n"}
+,{"stream_name":"stdout","time":13.905148441,"data":"['DEVIATIONS.md', 'LICENSE-PUREJAXRL', 'PROJECT_SPEC.md', 'README.md', 'analysis', 'configs', 'jobs', 'kaggle', 'muonppo', 'pytest.ini', 'requirements.txt', 'results_seed', 'scripts', 'tests']\n"}
+,{"stream_name":"stderr","time":92.590294606,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":92.590350851,"data":"bigframes 2.51.0 requires google-cloud-bigquery-storage\u003c3.0.0,\u003e=2.30.0, which is not installed.\n"}
+,{"stream_name":"stderr","time":92.59035943,"data":"ydata-profiling 4.18.4 requires matplotlib\u003c=3.10,\u003e=3.5, but you have matplotlib 3.11.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":92.590364755,"data":"ydata-profiling 4.18.4 requires numpy\u003c2.4,\u003e=1.22, but you have numpy 2.4.6 which is incompatible.\n"}
+,{"stream_name":"stderr","time":92.590370102,"data":"ydata-profiling 4.18.4 requires scipy\u003c1.17,\u003e=1.8, but you have scipy 1.17.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":92.590375432,"data":"kaggle-environments 1.32.2 requires gymnax==0.0.8, but you have gymnax 1.1.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":92.590380136,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":92.590385329,"data":"ibis-framework 9.5.0 requires toolz\u003c1,\u003e=0.11, but you have toolz 1.2.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":92.590390065,"data":"moviepy 1.0.3 requires decorator\u003c5.0,\u003e=4.0.2, but you have decorator 5.3.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":92.590481781,"data":"ydf 0.15.0 requires protobuf\u003c7.0.0,\u003e=5.29.1, but you have protobuf 7.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":92.590490502,"data":"numba 0.61.2 requires numpy\u003c2.3,\u003e=1.24, but you have numpy 2.4.6 which is incompatible.\n"}
+,{"stream_name":"stderr","time":92.590504427,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":92.795041168,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":92.79507541,"data":"bigframes 2.51.0 requires google-cloud-bigquery-storage\u003c3.0.0,\u003e=2.30.0, which is not installed.\n"}
+,{"stream_name":"stderr","time":92.795081013,"data":"ydata-profiling 4.18.4 requires matplotlib\u003c=3.10,\u003e=3.5, but you have matplotlib 3.11.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":92.795085085,"data":"ydata-profiling 4.18.4 requires numpy\u003c2.4,\u003e=1.22, but you have numpy 2.4.6 which is incompatible.\n"}
+,{"stream_name":"stderr","time":92.795088423,"data":"ydata-profiling 4.18.4 requires scipy\u003c1.17,\u003e=1.8, but you have scipy 1.17.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":92.795091873,"data":"kaggle-environments 1.32.2 requires gymnax==0.0.8, but you have gymnax 1.1.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":92.79509541,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":92.795098555,"data":"ibis-framework 9.5.0 requires toolz\u003c1,\u003e=0.11, but you have toolz 1.2.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":92.795102052,"data":"moviepy 1.0.3 requires decorator\u003c5.0,\u003e=4.0.2, but you have decorator 5.3.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":92.795105707,"data":"ydf 0.15.0 requires protobuf\u003c7.0.0,\u003e=5.29.1, but you have protobuf 7.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":92.795109956,"data":"numba 0.61.2 requires numpy\u003c2.3,\u003e=1.24, but you have numpy 2.4.6 which is incompatible.\n"}
+,{"stream_name":"stderr","time":92.795114097,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":92.795117827,"data":"\n"}
+,{"stream_name":"stderr","time":92.795120942,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":92.795124714,"data":"bigframes 2.51.0 requires google-cloud-bigquery-storage\u003c3.0.0,\u003e=2.30.0, which is not installed.\n"}
+,{"stream_name":"stderr","time":92.795128247,"data":"ydata-profiling 4.18.4 requires matplotlib\u003c=3.10,\u003e=3.5, but you have matplotlib 3.11.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":92.795132519,"data":"ydata-profiling 4.18.4 requires numpy\u003c2.4,\u003e=1.22, but you have numpy 2.4.6 which is incompatible.\n"}
+,{"stream_name":"stderr","time":92.795136127,"data":"ydata-profiling 4.18.4 requires scipy\u003c1.17,\u003e=1.8, but you have scipy 1.17.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":92.7951439,"data":"kaggle-environments 1.32.2 requires gymnax==0.0.8, but you have gymnax 1.1.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":92.79514648,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":92.795150247,"data":"ibis-framework 9.5.0 requires toolz\u003c1,\u003e=0.11, but you have toolz 1.2.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":92.795152701,"data":"moviepy 1.0.3 requires decorator\u003c5.0,\u003e=4.0.2, but you have decorator 5.3.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":92.795163877,"data":"ydf 0.15.0 requires protobuf\u003c7.0.0,\u003e=5.29.1, but you have protobuf 7.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":92.795166448,"data":"numba 0.61.2 requires numpy\u003c2.3,\u003e=1.24, but you have numpy 2.4.6 which is incompatible.\n"}
+,{"stream_name":"stderr","time":92.795168731,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stdout","time":111.188934773,"data":"0.10.2 0.2.9 0.12.8 [CudaDevice(id=0), CudaDevice(id=1)]\n"}
+,{"stream_name":"stdout","time":111.189000638,"data":" /usr/local/lib/python3.13/dist-packages/jaxlib/plugin_support.py:91: RuntimeWarning: JAX plugin jax_cuda13_plugin version 0.11.1 is installed, but it is not compatible with the installed jaxlib version 0.10.2, so it will not be used.\n"}
+,{"stream_name":"stdout","time":111.189008371,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":111.189011969,"data":"Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()\n"}
+,{"stream_name":"stdout","time":111.189015464,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":111.18903098,"data":"  File \"/usr/local/lib/python3.13/dist-packages/jax/_src/xla_bridge.py\", line 508, in discover_pjrt_plugins\n"}
+,{"stream_name":"stdout","time":111.189227234,"data":"    plugin_module.initialize()\n"}
+,{"stream_name":"stdout","time":111.189247036,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~^^\n"}
+,{"stream_name":"stdout","time":111.189251075,"data":"  File \"/usr/local/lib/python3.13/dist-packages/jax_plugins/xla_cuda12/__init__.py\", line 373, in initialize\n"}
+,{"stream_name":"stdout","time":111.189254468,"data":"    c_api = xb.register_plugin(\n"}
+,{"stream_name":"stdout","time":111.189257365,"data":"        'cuda', priority=500, library_path=str(path), options=options\n"}
+,{"stream_name":"stdout","time":111.189260776,"data":"    )\n"}
+,{"stream_name":"stdout","time":111.189264349,"data":"  File \"/usr/local/lib/python3.13/dist-packages/jax/_src/xla_bridge.py\", line 650, in register_plugin\n"}
+,{"stream_name":"stdout","time":111.189268144,"data":"    c_api = xla_client.load_pjrt_plugin_dynamically(plugin_name, library_path)\n"}
+,{"stream_name":"stdout","time":111.189271711,"data":"  File \"/usr/local/lib/python3.13/dist-packages/jaxlib/xla_client.py\", line 115, in load_pjrt_plugin_dynamically\n"}
+,{"stream_name":"stdout","time":111.189275142,"data":"    return _xla.load_pjrt_plugin(plugin_name, library_path, c_api=None)\n"}
+,{"stream_name":"stdout","time":111.189278486,"data":"           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":111.189282168,"data":"jax.errors.JaxRuntimeError: ALREADY_EXISTS: PJRT_Api already exists for device type cuda\n"}
+,{"stream_name":"stdout","time":111.189285781,"data":"\n"}
+,{"stream_name":"stdout","time":111.207916809,"data":"copied 0 files from previous results\n"}
+,{"stream_name":"stdout","time":111.392207507,"data":"$ scripts/make_jobs.py --stage phase3_tune_a --widths 64 --timing /kaggle/working/results/timing\n"}
+,{"stream_name":"stdout","time":111.666709563,"data":"phase3_tune_a_w64: 18 runs in 1 jobs, est 0.1 h (measured on Tesla T4 (3 timing results))\n"}
+,{"stream_name":"stdout","time":111.666740335,"data":"  jobs/phase3_tune_a_w64/job_000.json: 18 runs, ~0.1 h\n"}
+,{"stream_name":"stdout","time":111.666745308,"data":" \n"}
+,{"stream_name":"stdout","time":111.666748765,"data":"1 job(s) on 1 GPU(s)\n"}
+,{"stream_name":"stdout","time":111.66675213,"data":"[   0.0 min] GPU0: started jobs/phase3_tune_a_w64/job_000.json\n"}
+,{"stream_name":"stdout","time":381.703194171,"data":"[   4.5 min] GPU0: jobs/phase3_tune_a_w64/job_000.json exited with 0\n"}
+,{"stream_name":"stdout","time":381.703262336,"data":"job phase3_tune_a_w64_000: 6 entries, 6 to run, 2 batches\n"}
+,{"stream_name":"stdout","time":381.703283712,"data":"/usr/local/lib/python3.13/dist-packages/jaxlib/plugin_support.py:91: RuntimeWarning: JAX plugin jax_cuda13_plugin version 0.11.1 is installed, but it is not compatible with the installed jaxlib version 0.10.2, so it will not be used.\n"}
+,{"stream_name":"stdout","time":381.70329013,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":381.70329434,"data":"Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()\n"}
+,{"stream_name":"stdout","time":381.703298624,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":381.703302547,"data":"  File \"/usr/local/lib/python3.13/dist-packages/jax/_src/xla_bridge.py\", line 508, in discover_pjrt_plugins\n"}
+,{"stream_name":"stdout","time":381.703307394,"data":"    plugin_module.initialize()\n"}
+,{"stream_name":"stdout","time":381.703311601,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~^^\n"}
+,{"stream_name":"stdout","time":381.703315658,"data":"  File \"/usr/local/lib/python3.13/dist-packages/jax_plugins/xla_cuda12/__init__.py\", line 373, in initialize\n"}
+,{"stream_name":"stdout","time":381.703319989,"data":"    c_api = xb.register_plugin(\n"}
+,{"stream_name":"stdout","time":381.703324224,"data":"        'cuda', priority=500, library_path=str(path), options=options\n"}
+,{"stream_name":"stdout","time":381.703328414,"data":"    )\n"}
+,{"stream_name":"stdout","time":381.703332433,"data":"  File \"/usr/local/lib/python3.13/dist-packages/jax/_src/xla_bridge.py\", line 650, in register_plugin\n"}
+,{"stream_name":"stdout","time":381.703337085,"data":"    c_api = xla_client.load_pjrt_plugin_dynamically(plugin_name, library_path)\n"}
+,{"stream_name":"stdout","time":381.703341522,"data":"  File \"/usr/local/lib/python3.13/dist-packages/jaxlib/xla_client.py\", line 115, in load_pjrt_plugin_dynamically\n"}
+,{"stream_name":"stdout","time":381.703346113,"data":"    return _xla.load_pjrt_plugin(plugin_name, library_path, c_api=None)\n"}
+,{"stream_name":"stdout","time":381.703350182,"data":"           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":381.70335429,"data":"jax.errors.JaxRuntimeError: ALREADY_EXISTS: PJRT_Api already exists for device type cuda\n"}
+,{"stream_name":"stdout","time":381.703358928,"data":"device: Tesla T4 (gpu); jax 0.10.2\n"}
+,{"stream_name":"stdout","time":381.70336303,"data":"[run] adam Breakout-MinAtar w64: 9 runs (3 entries), 10,000,000 steps\n"}
+,{"stream_name":"stdout","time":381.703367239,"data":"      compile 15.2s, run 84.5s\n"}
+,{"stream_name":"stdout","time":381.703371361,"data":"[done] adam__Breakout-MinAtar__w64__la0.001__lmnone__s0-2__T10000000: scores [7.00, 22.99, 40.88]\n"}
+,{"stream_name":"stdout","time":381.703375647,"data":"[done] adam__Breakout-MinAtar__w64__la0.003__lmnone__s0-2__T10000000: scores [51.99, 71.43, 72.71]\n"}
+,{"stream_name":"stdout","time":381.703379778,"data":"[done] adam__Breakout-MinAtar__w64__la0.005__lmnone__s0-2__T10000000: scores [58.53, 55.95, 39.52]\n"}
+,{"stream_name":"stdout","time":381.703383965,"data":"[run] adam SpaceInvaders-MinAtar w64: 9 runs (3 entries), 10,000,000 steps\n"}
+,{"stream_name":"stdout","time":381.703388019,"data":"      compile 14.5s, run 119.5s\n"}
+,{"stream_name":"stdout","time":381.703397254,"data":"[done] adam__SpaceInvaders-MinAtar__w64__la0.001__lmnone__s0-2__T10000000: scores [165.15, 157.98, 164.29]\n"}
+,{"stream_name":"stdout","time":381.703401734,"data":"[done] adam__SpaceInvaders-MinAtar__w64__la0.003__lmnone__s0-2__T10000000: scores [169.92, 164.26, 172.39]\n"}
+,{"stream_name":"stdout","time":381.703409446,"data":"[done] adam__SpaceInvaders-MinAtar__w64__la0.005__lmnone__s0-2__T10000000: scores [167.06, 164.36, 178.77]\n"}
+,{"stream_name":"stdout","time":381.703413984,"data":"\n"}
+,{"stream_name":"stdout","time":381.70341795,"data":"all done in 0.08 h\n"}
+,{"stream_name":"stdout","time":381.703422112,"data":"$ scripts/select_lrs.py --phase phase3_tune --width 64 --results /kaggle/working/results --conditions adam\n"}
+,{"stream_name":"stdout","time":381.911226985,"data":"\n"}
+,{"stream_name":"stdout","time":381.911270806,"data":"adam (W=64):\n"}
+,{"stream_name":"stdout","time":381.911275568,"data":"  lr=0.001    mean_norm=0.656   Breakout=0.358  SpaceInvaders=0.954\n"}
+,{"stream_name":"stdout","time":381.911279169,"data":"  lr=0.003    mean_norm=0.996   Breakout=1.000  SpaceInvaders=0.993\n"}
+,{"stream_name":"stdout","time":381.911282756,"data":"  lr=0.005    mean_norm=0.892   Breakout=0.784  SpaceInvaders=1.000\n"}
+,{"stream_name":"stdout","time":381.911286263,"data":"  -\u003e chosen lr_adam=0.003 lr_muon=None\n"}
+,{"stream_name":"stdout","time":381.911289851,"data":" \n"}
+,{"stream_name":"stdout","time":381.911293068,"data":"$ scripts/make_jobs.py --stage phase3_tune_b --widths 64 --timing /kaggle/working/results/timing\n"}
+,{"stream_name":"stdout","time":382.129051544,"data":"phase3_tune_b_w64: 36 runs in 1 jobs, est 0.2 h (measured on Tesla T4 (3 timing results))\n"}
+,{"stream_name":"stdout","time":382.129099587,"data":"  jobs/phase3_tune_b_w64/job_000.json: 36 runs, ~0.21 h\n"}
+,{"stream_name":"stdout","time":382.12910624,"data":" \n"}
+,{"stream_name":"stdout","time":382.129109813,"data":"1 job(s) on 1 GPU(s)\n"}
+,{"stream_name":"stdout","time":382.129113333,"data":"[   0.0 min] GPU0: started jobs/phase3_tune_b_w64/job_000.json\n"}
+,{"stream_name":"stdout","time":982.176136467,"data":"[  10.0 min] GPU0: jobs/phase3_tune_b_w64/job_000.json exited with 0\n"}
+,{"stream_name":"stdout","time":982.1761763,"data":"xlib/plugin_support.py:91: RuntimeWarning: JAX plugin jax_cuda13_plugin version 0.11.1 is installed, but it is not compatible with the installed jaxlib version 0.10.2, so it will not be used.\n"}
+,{"stream_name":"stdout","time":982.176183894,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":982.176188573,"data":"Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda13.initialize()\n"}
+,{"stream_name":"stdout","time":982.176193538,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":982.176198136,"data":"  File \"/usr/local/lib/python3.13/dist-packages/jax/_src/xla_bridge.py\", line 508, in discover_pjrt_plugins\n"}
+,{"stream_name":"stdout","time":982.176203091,"data":"    plugin_module.initialize()\n"}
+,{"stream_name":"stdout","time":982.17620794,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~^^\n"}
+,{"stream_name":"stdout","time":982.176212373,"data":"  File \"/usr/local/lib/python3.13/dist-packages/jax_plugins/xla_cuda13/__init__.py\", line 373, in initialize\n"}
+,{"stream_name":"stdout","time":982.176217277,"data":"    c_api = xb.register_plugin(\n"}
+,{"stream_name":"stdout","time":982.176221866,"data":"        'cuda', priority=500, library_path=str(path), options=options\n"}
+,{"stream_name":"stdout","time":982.176226526,"data":"    )\n"}
+,{"stream_name":"stdout","time":982.176230924,"data":"  File \"/usr/local/lib/python3.13/dist-packages/jax/_src/xla_bridge.py\", line 650, in register_plugin\n"}
+,{"stream_name":"stdout","time":982.176235808,"data":"    c_api = xla_client.load_pjrt_plugin_dynamically(plugin_name, library_path)\n"}
+,{"stream_name":"stdout","time":982.176240412,"data":"  File \"/usr/local/lib/python3.13/dist-packages/jaxlib/xla_client.py\", line 115, in load_pjrt_plugin_dynamically\n"}
+,{"stream_name":"stdout","time":982.176252314,"data":"    return _xla.load_pjrt_plugin(plugin_name, library_path, c_api=None)\n"}
+,{"stream_name":"stdout","time":982.176256159,"data":"           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":982.176259732,"data":"jax.errors.JaxRuntimeError: ALREADY_EXISTS: PJRT_Api already exists for device type cuda\n"}
+,{"stream_name":"stdout","time":982.176263396,"data":"device: Tesla T4 (gpu); jax 0.10.2\n"}
+,{"stream_name":"stdout","time":982.176266852,"data":"[run] muon Breakout-MinAtar w64: 9 runs (3 entries), 10,000,000 steps\n"}
+,{"stream_name":"stdout","time":982.17627044,"data":"      compile 15.2s, run 116.5s\n"}
+,{"stream_name":"stdout","time":982.176274169,"data":"[done] muon__Breakout-MinAtar__w64__la0.003__lm0.001__s0-2__T10000000: scores [17.46, 13.85, 28.25]\n"}
+,{"stream_name":"stdout","time":982.176278001,"data":"[done] muon__Breakout-MinAtar__w64__la0.003__lm0.003__s0-2__T10000000: scores [27.87, 15.47, 39.41]\n"}
+,{"stream_name":"stdout","time":982.176281968,"data":"[done] muon__Breakout-MinAtar__w64__la0.003__lm0.01__s0-2__T10000000: scores [28.33, 26.44, 57.59]\n"}
+,{"stream_name":"stdout","time":982.176285935,"data":"[run] muon SpaceInvaders-MinAtar w64: 9 runs (3 entries), 10,000,000 steps\n"}
+,{"stream_name":"stdout","time":982.176289683,"data":"      compile 13.9s, run 153.5s\n"}
+,{"stream_name":"stdout","time":982.176293404,"data":"[done] muon__SpaceInvaders-MinAtar__w64__la0.003__lm0.001__s0-2__T10000000: scores [156.80, 150.25, 157.16]\n"}
+,{"stream_name":"stdout","time":982.176301034,"data":"[done] muon__SpaceInvaders-MinAtar__w64__la0.003__lm0.003__s0-2__T10000000: scores [164.80, 169.73, 165.25]\n"}
+,{"stream_name":"stdout","time":982.176304849,"data":"[done] muon__SpaceInvaders-MinAtar__w64__la0.003__lm0.01__s0-2__T10000000: scores [169.29, 183.20, 182.72]\n"}
+,{"stream_name":"stdout","time":982.176308441,"data":"[run] muon_critic Breakout-MinAtar w64: 9 runs (3 entries), 10,000,000 steps\n"}
+,{"stream_name":"stdout","time":982.176312193,"data":"      compile 14.1s, run 102.9s\n"}
+,{"stream_name":"stdout","time":982.176315623,"data":"[done] muon_critic__Breakout-MinAtar__w64__la0.003__lm0.003__s0-2__T10000000: scores [56.35, 76.87, 29.49]\n"}
+,{"stream_name":"stdout","time":982.176319418,"data":"[done] muon_critic__Breakout-MinAtar__w64__la0.003__lm0.01__s0-2__T10000000: scores [24.47, 86.40, 33.04]\n"}
+,{"stream_name":"stdout","time":982.176323013,"data":"[done] muon_critic__Breakout-MinAtar__w64__la0.003__lm0.03__s0-2__T10000000: scores [87.01, 22.97, 18.94]\n"}
+,{"stream_name":"stdout","time":982.176326791,"data":"[run] muon_critic SpaceInvaders-MinAtar w64: 9 runs (3 entries), 10,000,000 steps\n"}
+,{"stream_name":"stdout","time":982.1763306,"data":"      compile 13.6s, run 135.3s\n"}
+,{"stream_name":"stdout","time":982.176334202,"data":"[done] muon_critic__SpaceInvaders-MinAtar__w64__la0.003__lm0.003__s0-2__T10000000: scores [171.66, 169.23, 161.67]\n"}
+,{"stream_name":"stdout","time":982.176338191,"data":"[done] muon_critic__SpaceInvaders-MinAtar__w64__la0.003__lm0.01__s0-2__T10000000: scores [169.93, 168.61, 171.14]\n"}
+,{"stream_name":"stdout","time":982.176342084,"data":"[done] muon_critic__SpaceInvaders-MinAtar__w64__la0.003__lm0.03__s0-2__T10000000: scores [172.37, 176.37, 165.60]\n"}
+,{"stream_name":"stdout","time":982.17634595,"data":"\n"}
+,{"stream_name":"stdout","time":982.176349611,"data":"all done in 0.17 h\n"}
+,{"stream_name":"stdout","time":982.176353313,"data":"$ scripts/select_lrs.py --phase phase3_tune --width 64 --results /kaggle/working/results --conditions muon muon_critic\n"}
+,{"stream_name":"stdout","time":982.382324117,"data":"\n"}
+,{"stream_name":"stdout","time":982.382349819,"data":"muon (W=64):\n"}
+,{"stream_name":"stdout","time":982.382353792,"data":"  lr=0.001    mean_norm=0.582   Breakout=0.300  SpaceInvaders=0.865\n"}
+,{"stream_name":"stdout","time":982.382357358,"data":"  lr=0.003    mean_norm=0.676   Breakout=0.419  SpaceInvaders=0.932\n"}
+,{"stream_name":"stdout","time":982.382360748,"data":"  lr=0.01     mean_norm=0.785   Breakout=0.571  SpaceInvaders=1.000\n"}
+,{"stream_name":"stdout","time":982.382364339,"data":"  -\u003e chosen lr_adam=0.003 lr_muon=0.01\n"}
+,{"stream_name":"stdout","time":982.382368028,"data":"\n"}
+,{"stream_name":"stdout","time":982.38237113,"data":"muon_critic (W=64):\n"}
+,{"stream_name":"stdout","time":982.382374292,"data":"  lr=0.003    mean_norm=0.883   Breakout=0.829  SpaceInvaders=0.938\n"}
+,{"stream_name":"stdout","time":982.382377638,"data":"  lr=0.01     mean_norm=0.842   Breakout=0.732  SpaceInvaders=0.951\n"}
+,{"stream_name":"stdout","time":982.3823809,"data":"  lr=0.03     mean_norm=0.808   Breakout=0.656  SpaceInvaders=0.960\n"}
+,{"stream_name":"stdout","time":982.382384232,"data":"  -\u003e chosen lr_adam=0.003 lr_muon=0.003\n"}
+,{"stream_name":"stdout","time":982.382387473,"data":" \n"}
+,{"stream_name":"stdout","time":982.382390565,"data":"$ scripts/make_jobs.py --stage phase3_main --widths 64 --timing /kaggle/working/results/timing\n"}
+,{"stream_name":"stdout","time":982.59259139,"data":"phase3_main_w64: 60 runs in 1 jobs, est 0.3 h (measured on Tesla T4 (3 timing results))\n"}
+,{"stream_name":"stdout","time":982.592648379,"data":"  jobs/phase3_main_w64/job_000.json: 60 runs, ~0.34 h\n"}
+,{"stream_name":"stdout","time":982.592654852,"data":" \n"}
+,{"stream_name":"stdout","time":982.592658298,"data":"1 job(s) on 1 GPU(s)\n"}
+,{"stream_name":"stdout","time":982.592661918,"data":"[   0.0 min] GPU0: started jobs/phase3_main_w64/job_000.json\n"}
+,{"stream_name":"stdout","time":1852.441408312,"data":"[  14.5 min] GPU0: jobs/phase3_main_w64/job_000.json exited with 0\n"}
+,{"stream_name":"stdout","time":1852.441464796,"data":"ob phase3_main_w64_000: 6 entries, 6 to run, 6 batches\n"}
+,{"stream_name":"stdout","time":1852.441472235,"data":"/usr/local/lib/python3.13/dist-packages/jaxlib/plugin_support.py:91: RuntimeWarning: JAX plugin jax_cuda13_plugin version 0.11.1 is installed, but it is not compatible with the installed jaxlib version 0.10.2, so it will not be used.\n"}
+,{"stream_name":"stdout","time":1852.441479185,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":1852.441483906,"data":"Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda13.initialize()\n"}
+,{"stream_name":"stdout","time":1852.441488848,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":1852.441492742,"data":"  File \"/usr/local/lib/python3.13/dist-packages/jax/_src/xla_bridge.py\", line 508, in discover_pjrt_plugins\n"}
+,{"stream_name":"stdout","time":1852.44149769,"data":"    plugin_module.initialize()\n"}
+,{"stream_name":"stdout","time":1852.441501488,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~^^\n"}
+,{"stream_name":"stdout","time":1852.441505525,"data":"  File \"/usr/local/lib/python3.13/dist-packages/jax_plugins/xla_cuda13/__init__.py\", line 373, in initialize\n"}
+,{"stream_name":"stdout","time":1852.441510581,"data":"    c_api = xb.register_plugin(\n"}
+,{"stream_name":"stdout","time":1852.441515254,"data":"        'cuda', priority=500, library_path=str(path), options=options\n"}
+,{"stream_name":"stdout","time":1852.441519852,"data":"    )\n"}
+,{"stream_name":"stdout","time":1852.441524127,"data":"  File \"/usr/local/lib/python3.13/dist-packages/jax/_src/xla_bridge.py\", line 650, in register_plugin\n"}
+,{"stream_name":"stdout","time":1852.44153678,"data":"    c_api = xla_client.load_pjrt_plugin_dynamically(plugin_name, library_path)\n"}
+,{"stream_name":"stdout","time":1852.441540429,"data":"  File \"/usr/local/lib/python3.13/dist-packages/jaxlib/xla_client.py\", line 115, in load_pjrt_plugin_dynamically\n"}
+,{"stream_name":"stdout","time":1852.441544639,"data":"    return _xla.load_pjrt_plugin(plugin_name, library_path, c_api=None)\n"}
+,{"stream_name":"stdout","time":1852.441548062,"data":"           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":1852.44155184,"data":"jax.errors.JaxRuntimeError: ALREADY_EXISTS: PJRT_Api already exists for device type cuda\n"}
+,{"stream_name":"stdout","time":1852.441555385,"data":"device: Tesla T4 (gpu); jax 0.10.2\n"}
+,{"stream_name":"stdout","time":1852.441558889,"data":"[run] adam Breakout-MinAtar w64: 10 runs (1 entries), 10,000,000 steps\n"}
+,{"stream_name":"stdout","time":1852.441562392,"data":"      compile 14.6s, run 92.5s\n"}
+,{"stream_name":"stdout","time":1852.441565907,"data":"[done] adam__Breakout-MinAtar__w64__la0.003__lmnone__s100-109__T10000000: scores [85.94, 80.29, 58.26, 43.79, 55.64, 39.03, 22.51, 57.21, 14.49, 44.62]\n"}
+,{"stream_name":"stdout","time":1852.441569632,"data":"[run] adam SpaceInvaders-MinAtar w64: 10 runs (1 entries), 10,000,000 steps\n"}
+,{"stream_name":"stdout","time":1852.441573602,"data":"      compile 13.4s, run 125.5s\n"}
+,{"stream_name":"stdout","time":1852.441577246,"data":"[done] adam__SpaceInvaders-MinAtar__w64__la0.003__lmnone__s100-109__T10000000: scores [171.86, 172.92, 170.47, 176.05, 166.76, 165.05, 169.02, 172.47, 175.62, 166.19]\n"}
+,{"stream_name":"stdout","time":1852.441581009,"data":"[run] muon Breakout-MinAtar w64: 10 runs (1 entries), 10,000,000 steps\n"}
+,{"stream_name":"stdout","time":1852.441585796,"data":"      compile 14.0s, run 123.3s\n"}
+,{"stream_name":"stdout","time":1852.441589276,"data":"[done] muon__Breakout-MinAtar__w64__la0.003__lm0.01__s100-109__T10000000: scores [23.46, 28.83, 28.40, 68.08, 25.96, 29.48, 28.70, 28.43, 28.24, 57.08]\n"}
+,{"stream_name":"stdout","time":1852.441593079,"data":"[run] muon SpaceInvaders-MinAtar w64: 10 runs (1 entries), 10,000,000 steps\n"}
+,{"stream_name":"stdout","time":1852.441596702,"data":"      compile 13.7s, run 162.0s\n"}
+,{"stream_name":"stdout","time":1852.441600123,"data":"[done] muon__SpaceInvaders-MinAtar__w64__la0.003__lm0.01__s100-109__T10000000: scores [180.89, 175.57, 184.26, 174.48, 179.50, 179.55, 183.71, 179.56, 180.52, 182.40]\n"}
+,{"stream_name":"stdout","time":1852.441603927,"data":"[run] muon_critic Breakout-MinAtar w64: 10 runs (1 entries), 10,000,000 steps\n"}
+,{"stream_name":"stdout","time":1852.441607472,"data":"      compile 14.1s, run 109.1s\n"}
+,{"stream_name":"stdout","time":1852.441610828,"data":"[done] muon_critic__Breakout-MinAtar__w64__la0.003__lm0.003__s100-109__T10000000: scores [41.26, 38.84, 27.46, 12.48, 56.67, 60.61, 42.97, 43.38, 22.51, 45.09]\n"}
+,{"stream_name":"stdout","time":1852.441614621,"data":"[run] muon_critic SpaceInvaders-MinAtar w64: 10 runs (1 entries), 10,000,000 steps\n"}
+,{"stream_name":"stdout","time":1852.441618482,"data":"      compile 13.7s, run 143.6s\n"}
+,{"stream_name":"stdout","time":1852.441621894,"data":"[done] muon_critic__SpaceInvaders-MinAtar__w64__la0.003__lm0.003__s100-109__T10000000: scores [163.70, 175.71, 170.26, 168.16, 162.50, 169.43, 172.30, 173.59, 169.95, 172.34]\n"}
+,{"stream_name":"stdout","time":1852.441625863,"data":"\n"}
+,{"stream_name":"stdout","time":1852.44162918,"data":"all done in 0.24 h\n"}
+,{"stream_name":"stdout","time":1852.635467617,"data":"phase3_main  |  adam__Breakout-MinAtar__w64__la0.003__lmnone__s100-109__T10000000  |  10  |  15  |  93  |  Tesla T4  |  50.18\n"}
+,{"stream_name":"stdout","time":1852.63550777,"data":"phase3_main  |  adam__SpaceInvaders-MinAtar__w64__la0.003__lmnone__s100-109__T10000000  |  10  |  13  |  125  |  Tesla T4  |  170.64\n"}
+,{"stream_name":"stdout","time":1852.635514077,"data":"phase3_main  |  muon__Breakout-MinAtar__w64__la0.003__lm0.01__s100-109__T10000000  |  10  |  14  |  123  |  Tesla T4  |  34.67\n"}
+,{"stream_name":"stdout","time":1852.635518342,"data":"phase3_main  |  muon__SpaceInvaders-MinAtar__w64__la0.003__lm0.01__s100-109__T10000000  |  10  |  14  |  162  |  Tesla T4  |  180.04\n"}
+,{"stream_name":"stdout","time":1852.635521985,"data":"phase3_main  |  muon_critic__Breakout-MinAtar__w64__la0.003__lm0.003__s100-109__T10000000  |  10  |  14  |  109  |  Tesla T4  |  39.13\n"}
+,{"stream_name":"stdout","time":1852.6355255,"data":"phase3_main  |  muon_critic__SpaceInvaders-MinAtar__w64__la0.003__lm0.003__s100-109__T10000000  |  10  |  14  |  144  |  Tesla T4  |  169.79\n"}
+,{"stream_name":"stdout","time":1852.63552909,"data":"phase3_tune  |  adam__Breakout-MinAtar__w64__la0.001__lmnone__s0-2__T10000000  |  9  |  15  |  85  |  Tesla T4  |  23.62\n"}
+,{"stream_name":"stdout","time":1852.635532552,"data":"phase3_tune  |  adam__Breakout-MinAtar__w64__la0.003__lmnone__s0-2__T10000000  |  9  |  15  |  85  |  Tesla T4  |  65.38\n"}
+,{"stream_name":"stdout","time":1852.635536104,"data":"phase3_tune  |  adam__Breakout-MinAtar__w64__la0.005__lmnone__s0-2__T10000000  |  9  |  15  |  85  |  Tesla T4  |  51.33\n"}
+,{"stream_name":"stdout","time":1852.635539608,"data":"phase3_tune  |  adam__SpaceInvaders-MinAtar__w64__la0.001__lmnone__s0-2__T10000000  |  9  |  15  |  120  |  Tesla T4  |  162.47\n"}
+,{"stream_name":"stdout","time":1852.635543082,"data":"phase3_tune  |  adam__SpaceInvaders-MinAtar__w64__la0.003__lmnone__s0-2__T10000000  |  9  |  15  |  120  |  Tesla T4  |  168.86\n"}
+,{"stream_name":"stdout","time":1852.635546555,"data":"phase3_tune  |  adam__SpaceInvaders-MinAtar__w64__la0.005__lmnone__s0-2__T10000000  |  9  |  15  |  120  |  Tesla T4  |  170.07\n"}
+,{"stream_name":"stdout","time":1852.635550085,"data":"phase3_tune  |  muon__Breakout-MinAtar__w64__la0.003__lm0.001__s0-2__T10000000  |  9  |  15  |  116  |  Tesla T4  |  19.85\n"}
+,{"stream_name":"stdout","time":1852.635553577,"data":"phase3_tune  |  muon__Breakout-MinAtar__w64__la0.003__lm0.003__s0-2__T10000000  |  9  |  15  |  116  |  Tesla T4  |  27.58\n"}
+,{"stream_name":"stdout","time":1852.635557068,"data":"phase3_tune  |  muon__Breakout-MinAtar__w64__la0.003__lm0.01__s0-2__T10000000  |  9  |  15  |  116  |  Tesla T4  |  37.45\n"}
+,{"stream_name":"stdout","time":1852.635560518,"data":"phase3_tune  |  muon__SpaceInvaders-MinAtar__w64__la0.003__lm0.001__s0-2__T10000000  |  9  |  14  |  154  |  Tesla T4  |  154.74\n"}
+,{"stream_name":"stdout","time":1852.635565687,"data":"phase3_tune  |  muon__SpaceInvaders-MinAtar__w64__la0.003__lm0.003__s0-2__T10000000  |  9  |  14  |  154  |  Tesla T4  |  166.6\n"}
+,{"stream_name":"stdout","time":1852.635570683,"data":"phase3_tune  |  muon__SpaceInvaders-MinAtar__w64__la0.003__lm0.01__s0-2__T10000000  |  9  |  14  |  154  |  Tesla T4  |  178.4\n"}
+,{"stream_name":"stdout","time":1852.635578688,"data":"phase3_tune  |  muon_critic__Breakout-MinAtar__w64__la0.003__lm0.003__s0-2__T10000000  |  9  |  14  |  103  |  Tesla T4  |  54.24\n"}
+,{"stream_name":"stdout","time":1852.635581283,"data":"phase3_tune  |  muon_critic__Breakout-MinAtar__w64__la0.003__lm0.01__s0-2__T10000000  |  9  |  14  |  103  |  Tesla T4  |  47.97\n"}
+,{"stream_name":"stdout","time":1852.635583657,"data":"phase3_tune  |  muon_critic__Breakout-MinAtar__w64__la0.003__lm0.03__s0-2__T10000000  |  9  |  14  |  103  |  Tesla T4  |  42.97\n"}
+,{"stream_name":"stdout","time":1852.635589902,"data":"phase3_tune  |  muon_critic__SpaceInvaders-MinAtar__w64__la0.003__lm0.003__s0-2__T10000000  |  9  |  14  |  135  |  Tesla T4  |  167.52\n"}
+,{"stream_name":"stdout","time":1852.635592348,"data":"phase3_tune  |  muon_critic__SpaceInvaders-MinAtar__w64__la0.003__lm0.01__s0-2__T10000000  |  9  |  14  |  135  |  Tesla T4  |  169.89\n"}
+,{"stream_name":"stdout","time":1852.635594633,"data":"phase3_tune  |  muon_critic__SpaceInvaders-MinAtar__w64__la0.003__lm0.03__s0-2__T10000000  |  9  |  14  |  135  |  Tesla T4  |  171.45\n"}
+,{"stream_name":"stdout","time":1852.635597022,"data":"timing  |  adam__Breakout-MinAtar__w256__la0.005__lmnone__s1000-1009__T10000000  |  10  |  23  |  336  |  Tesla T4  |  53.77\n"}
+,{"stream_name":"stdout","time":1852.635599323,"data":"timing  |  muon__Breakout-MinAtar__w256__la0.005__lm0.02__s1000-1009__T10000000  |  10  |  16  |  782  |  Tesla T4  |  30.45\n"}
+,{"stream_name":"stdout","time":1852.635601593,"data":"timing  |  muon__SpaceInvaders-MinAtar__w64__la0.005__lm0.02__s1000-1009__T2000000  |  10  |  23  |  37  |  Tesla T4  |  146.01\n"}
+,{"stream_name":"stdout","time":1852.635603953,"data":"wrote /kaggle/working/results.zip\n"}
+,{"stream_name":"stderr","time":1854.997006806,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1854.997058648,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1855.141042308,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1855.14109233,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1855.910282829,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1855.986858364,"data":"[NbConvertApp] Writing 34265 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1858.456187194,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1858.982273742,"data":"[NbConvertApp] Writing 331938 bytes to __results__.html\n"}
+]

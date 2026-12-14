@@ -1,0 +1,226 @@
+{
+ "w256": {
+  "adam": {
+   "lr_adam": 0.003,
+   "lr_muon": null,
+   "mean_normalized": 0.7844774041225255,
+   "selected_from_phase": "phase1",
+   "n_candidates": 6,
+   "normalizers": {
+    "Asterix-MinAtar": {
+     "random": 0.47999998927116394,
+     "best_mean": 30.62245496114095
+    },
+    "Breakout-MinAtar": {
+     "random": 0.3499999940395355,
+     "best_mean": 83.3457743326823
+    },
+    "SpaceInvaders-MinAtar": {
+     "random": 3.6600000858306885,
+     "best_mean": 185.42937723795572
+    }
+   },
+   "selected_utc": "2026-12-13T19:48:02Z"
+  },
+  "adamw": {
+   "lr_adam": 0.003,
+   "lr_muon": null,
+   "mean_normalized": 0.8190135332892,
+   "selected_from_phase": "phase1",
+   "n_candidates": 6,
+   "normalizers": {
+    "Asterix-MinAtar": {
+     "random": 0.47999998927116394,
+     "best_mean": 30.62245496114095
+    },
+    "Breakout-MinAtar": {
+     "random": 0.3499999940395355,
+     "best_mean": 83.3457743326823
+    },
+    "SpaceInvaders-MinAtar": {
+     "random": 3.6600000858306885,
+     "best_mean": 185.42937723795572
+    }
+   },
+   "selected_utc": "2026-12-13T19:48:02Z"
+  },
+  "muon": {
+   "lr_adam": 0.003,
+   "lr_muon": 0.003,
+   "mean_normalized": 0.7999455469265645,
+   "selected_from_phase": "phase1",
+   "n_candidates": 5,
+   "normalizers": {
+    "Asterix-MinAtar": {
+     "random": 0.47999998927116394,
+     "best_mean": 30.62245496114095
+    },
+    "Breakout-MinAtar": {
+     "random": 0.3499999940395355,
+     "best_mean": 83.3457743326823
+    },
+    "SpaceInvaders-MinAtar": {
+     "random": 3.6600000858306885,
+     "best_mean": 185.42937723795572
+    }
+   },
+   "selected_utc": "2026-12-13T19:48:02Z"
+  },
+  "muon_critic": {
+   "lr_adam": 0.003,
+   "lr_muon": 0.01,
+   "mean_normalized": 0.9158826909579254,
+   "selected_from_phase": "phase1",
+   "n_candidates": 5,
+   "normalizers": {
+    "Asterix-MinAtar": {
+     "random": 0.47999998927116394,
+     "best_mean": 30.62245496114095
+    },
+    "Breakout-MinAtar": {
+     "random": 0.3499999940395355,
+     "best_mean": 83.3457743326823
+    },
+    "SpaceInvaders-MinAtar": {
+     "random": 3.6600000858306885,
+     "best_mean": 185.42937723795572
+    }
+   },
+   "selected_utc": "2026-12-13T19:48:02Z"
+  },
+  "muon_actor": {
+   "lr_adam": 0.003,
+   "lr_muon": 0.01,
+   "mean_normalized": 0.7884547644578238,
+   "selected_from_phase": "phase1",
+   "n_candidates": 5,
+   "normalizers": {
+    "Asterix-MinAtar": {
+     "random": 0.47999998927116394,
+     "best_mean": 30.62245496114095
+    },
+    "Breakout-MinAtar": {
+     "random": 0.3499999940395355,
+     "best_mean": 83.3457743326823
+    },
+    "SpaceInvaders-MinAtar": {
+     "random": 3.6600000858306885,
+     "best_mean": 185.42937723795572
+    }
+   },
+   "selected_utc": "2026-12-13T19:48:02Z"
+  }
+ },
+ "w64": {
+  "adam": {
+   "lr_adam": 0.003,
+   "lr_muon": null,
+   "mean_normalized": 0.9963687170316262,
+   "selected_from_phase": "phase3_tune",
+   "n_candidates": 3,
+   "normalizers": {
+    "Breakout-MinAtar": {
+     "random": 0.3499999940395355,
+     "best_mean": 65.37531916300456
+    },
+    "SpaceInvaders-MinAtar": {
+     "random": 3.6600000858306885,
+     "best_mean": 170.06560770670572
+    }
+   },
+   "selected_utc": "2026-12-13T21:50:50Z"
+  },
+  "muon": {
+   "lr_adam": 0.003,
+   "lr_muon": 0.01,
+   "mean_normalized": 0.78530330655273,
+   "selected_from_phase": "phase3_tune",
+   "n_candidates": 3,
+   "normalizers": {
+    "Breakout-MinAtar": {
+     "random": 0.3499999940395355,
+     "best_mean": 65.37531916300456
+    },
+    "SpaceInvaders-MinAtar": {
+     "random": 3.6600000858306885,
+     "best_mean": 178.40473429361978
+    }
+   },
+   "selected_utc": "2026-12-13T22:00:50Z"
+  },
+  "muon_critic": {
+   "lr_adam": 0.003,
+   "lr_muon": 0.003,
+   "mean_normalized": 0.8832146244165,
+   "selected_from_phase": "phase3_tune",
+   "n_candidates": 3,
+   "normalizers": {
+    "Breakout-MinAtar": {
+     "random": 0.3499999940395355,
+     "best_mean": 65.37531916300456
+    },
+    "SpaceInvaders-MinAtar": {
+     "random": 3.6600000858306885,
+     "best_mean": 178.40473429361978
+    }
+   },
+   "selected_utc": "2026-12-13T22:00:50Z"
+  }
+ },
+ "w1024": {
+  "adam": {
+   "lr_adam": 0.001,
+   "lr_muon": null,
+   "mean_normalized": 0.9498759035587818,
+   "selected_from_phase": "phase3_tune",
+   "n_candidates": 6,
+   "normalizers": {
+    "Breakout-MinAtar": {
+     "random": 0.3499999940395355,
+     "best_mean": 69.39512507120769
+    },
+    "SpaceInvaders-MinAtar": {
+     "random": 3.6600000858306885,
+     "best_mean": 182.6070098876953
+    }
+   },
+   "selected_utc": "2026-12-14T18:09:07Z"
+  },
+  "muon": {
+   "lr_adam": 0.001,
+   "lr_muon": 0.003,
+   "mean_normalized": 0.7392977955665452,
+   "selected_from_phase": "phase3_tune",
+   "n_candidates": 3,
+   "normalizers": {
+    "Breakout-MinAtar": {
+     "random": 0.3499999940395355,
+     "best_mean": 77.28981908162434
+    },
+    "SpaceInvaders-MinAtar": {
+     "random": 3.6600000858306885,
+     "best_mean": 186.9671173095703
+    }
+   },
+   "selected_utc": "2026-12-14T13:28:48Z"
+  },
+  "muon_critic": {
+   "lr_adam": 0.001,
+   "lr_muon": 0.01,
+   "mean_normalized": 0.9852016442005768,
+   "selected_from_phase": "phase3_tune",
+   "n_candidates": 3,
+   "normalizers": {
+    "Breakout-MinAtar": {
+     "random": 0.3499999940395355,
+     "best_mean": 77.28981908162434
+    },
+    "SpaceInvaders-MinAtar": {
+     "random": 3.6600000858306885,
+     "best_mean": 186.9671173095703
+    }
+   },
+   "selected_utc": "2026-12-14T13:28:48Z"
+  }
+ }
+}

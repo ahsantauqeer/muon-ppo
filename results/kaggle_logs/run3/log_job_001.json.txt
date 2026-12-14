@@ -1,0 +1,42 @@
+job phase2_001: 7 entries, 7 to run, 7 batches
+/usr/local/lib/python3.13/dist-packages/jaxlib/plugin_support.py:91: RuntimeWarning: JAX plugin jax_cuda13_plugin version 0.11.1 is installed, but it is not compatible with the installed jaxlib version 0.10.2, so it will not be used.
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/pandas/core/arrays/masked.py:63: UserWarning: Pandas requires version '1.5.0' or newer of 'bottleneck' (version '1.4.2' currently installed).
+  from pandas.core import (
+Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/jax/_src/xla_bridge.py", line 508, in discover_pjrt_plugins
+    plugin_module.initialize()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/jax_plugins/xla_cuda12/__init__.py", line 373, in initialize
+    c_api = xb.register_plugin(
+        'cuda', priority=500, library_path=str(path), options=options
+    )
+  File "/usr/local/lib/python3.13/dist-packages/jax/_src/xla_bridge.py", line 650, in register_plugin
+    c_api = xla_client.load_pjrt_plugin_dynamically(plugin_name, library_path)
+  File "/usr/local/lib/python3.13/dist-packages/jaxlib/xla_client.py", line 115, in load_pjrt_plugin_dynamically
+    return _xla.load_pjrt_plugin(plugin_name, library_path, c_api=None)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jax.errors.JaxRuntimeError: ALREADY_EXISTS: PJRT_Api already exists for device type cuda
+device: Tesla T4 (gpu); jax 0.10.2
+[run] muon Asterix-MinAtar w256: 10 runs (1 entries), 10,000,000 steps
+      compile 34.3s, run 758.2s
+[done] muon__Asterix-MinAtar__w256__la0.003__lm0.003__s100-109__T10000000: scores [25.00, 25.95, 17.40, 26.80, 27.12, 25.61, 22.72, 25.34, 25.71, 21.89]
+[run] muon_critic Breakout-MinAtar w256: 10 runs (1 entries), 10,000,000 steps
+      compile 17.6s, run 523.4s
+[done] muon_critic__Breakout-MinAtar__w256__la0.003__lm0.01__s100-109__T10000000: scores [38.97, 45.54, 45.24, 81.35, 28.98, 85.10, 25.47, 44.16, 39.60, 24.42]
+[run] muon_critic SpaceInvaders-MinAtar w256: 10 runs (1 entries), 10,000,000 steps
+      compile 19.6s, run 625.2s
+[done] muon_critic__SpaceInvaders-MinAtar__w256__la0.003__lm0.01__s100-109__T10000000: scores [177.24, 184.36, 187.15, 176.05, 181.83, 184.11, 183.68, 185.38, 181.44, 179.28]
+[run] muon_critic Asterix-MinAtar w256: 10 runs (1 entries), 10,000,000 steps
+      compile 32.8s, run 562.9s
+[done] muon_critic__Asterix-MinAtar__w256__la0.003__lm0.01__s100-109__T10000000: scores [29.49, 30.77, 28.99, 20.51, 22.72, 25.10, 24.97, 25.86, 29.46, 29.58]
+[run] muon_actor Breakout-MinAtar w256: 10 runs (1 entries), 10,000,000 steps
+      compile 18.2s, run 516.8s
+[done] muon_actor__Breakout-MinAtar__w256__la0.003__lm0.01__s100-109__T10000000: scores [50.78, 29.00, 51.71, 28.94, 24.00, 28.97, 28.96, 28.43, 40.38, 42.93]
+[run] muon_actor SpaceInvaders-MinAtar w256: 10 runs (1 entries), 10,000,000 steps
+      compile 17.1s, run 625.3s
+[done] muon_actor__SpaceInvaders-MinAtar__w256__la0.003__lm0.01__s100-109__T10000000: scores [187.03, 180.40, 184.98, 182.26, 185.08, 184.87, 183.46, 186.01, 184.82, 189.11]
+[run] muon_actor Asterix-MinAtar w256: 10 runs (1 entries), 10,000,000 steps
+      compile 26.0s, run 558.9s
+[done] muon_actor__Asterix-MinAtar__w256__la0.003__lm0.01__s100-109__T10000000: scores [24.88, 22.35, 18.29, 21.89, 22.67, 24.61, 25.60, 19.66, 22.14, 29.59]
