@@ -9,5 +9,6 @@ paper/*.aux
 paper/*.bbl
 paper/*.blg
 paper/*.log
+paper/*.txt
 paper/*.out
 paper/*.synctex.gz
